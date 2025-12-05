@@ -200,3 +200,23 @@ export const rateLimits = mysqlTable("rateLimits", {
 
 export type RateLimit = typeof rateLimits.$inferSelect;
 export type InsertRateLimit = typeof rateLimits.$inferInsert;
+
+/**
+ * Bulk document generation jobs
+ */
+export const bulkGenerations = mysqlTable("bulkGenerations", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  documentType: varchar("documentType", { length: 20 }).notNull(), // proposal, contract, invoice, nda, sow, receipt
+  status: mysqlEnum("status", ["pending", "processing", "completed", "failed"]).default("pending").notNull(),
+  totalCount: int("totalCount").notNull(), // Total number of documents to generate
+  successCount: int("successCount").default(0).notNull(), // Successfully generated documents
+  failureCount: int("failureCount").default(0).notNull(), // Failed documents
+  csvFileName: varchar("csvFileName", { length: 255 }).notNull(),
+  errorLog: text("errorLog"), // JSON array of error messages
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  completedAt: timestamp("completedAt"),
+});
+
+export type BulkGeneration = typeof bulkGenerations.$inferSelect;
+export type InsertBulkGeneration = typeof bulkGenerations.$inferInsert;

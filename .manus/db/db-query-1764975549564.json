@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE IF NOT EXISTS `bulkGenerations` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`userId` int NOT NULL,\n\t`documentType` varchar(20) NOT NULL,\n\t`status` enum('pending','processing','completed','failed') NOT NULL DEFAULT 'pending',\n\t`totalCount` int NOT NULL,\n\t`successCount` int NOT NULL DEFAULT 0,\n\t`failureCount` int NOT NULL DEFAULT 0,\n\t`csvFileName` varchar(255) NOT NULL,\n\t`errorLog` text,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`completedAt` timestamp,\n\tCONSTRAINT `bulkGenerations_id` PRIMARY KEY(`id`)\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user GNTng9tzeGKNPYE.root --database aFrdaoTCpFAS78GtLFLvAr --execute CREATE TABLE IF NOT EXISTS `bulkGenerations` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`userId` int NOT NULL,\n\t`documentType` varchar(20) NOT NULL,\n\t`status` enum('pending','processing','completed','failed') NOT NULL DEFAULT 'pending',\n\t`totalCount` int NOT NULL,\n\t`successCount` int NOT NULL DEFAULT 0,\n\t`failureCount` int NOT NULL DEFAULT 0,\n\t`csvFileName` varchar(255) NOT NULL,\n\t`errorLog` text,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`completedAt` timestamp,\n\tCONSTRAINT `bulkGenerations_id` PRIMARY KEY(`id`)\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 224
+}

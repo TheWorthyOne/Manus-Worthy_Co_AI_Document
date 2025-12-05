@@ -1,6 +1,7 @@
 import { COOKIE_NAME } from "@shared/const";
 import { stripeRouter } from "./stripeRouters";
 import { clientRouter, templateRouter, emailRouter, signatureRouter, paymentRouter } from "./featureRouters";
+import { bulkGenerationRouter } from "./bulkGenerationRouter";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
@@ -101,6 +102,7 @@ export const appRouter = router({
   email: emailRouter,
   signatures: signatureRouter,
   payments: paymentRouter,
+  bulkGeneration: bulkGenerationRouter,
 
   subscription: router({
     getStatus: protectedProcedure.query(async ({ ctx }) => {
@@ -144,6 +146,15 @@ export const appRouter = router({
         params: z.record(z.string(), z.any()),
       }))
       .mutation(async ({ ctx, input }) => {
+        // Check if advanced document types require Pro subscription
+        const proOnlyTypes = ["nda", "sow", "receipt"];
+        if (proOnlyTypes.includes(input.type)) {
+          const subscription = await getSubscriptionByUserId(ctx.user.id);
+          if (!subscription || subscription.tier !== 'pro') {
+            throw new Error(`${input.type.toUpperCase()} generation is a Pro feature. Please upgrade to access this document type.`);
+          }
+        }
+        
         // Check rate limit first
         const rateLimitResult = await isRateLimited(ctx.user.id, "document_generate");
         if (rateLimitResult.limited) {

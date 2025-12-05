@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
 import GenerateDocument from "./pages/GenerateDocument";
 import Clients from "./pages/Clients";
+import BulkGeneration from "./pages/BulkGeneration";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -17,6 +18,7 @@ function Router() {
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/generate/:type" component={GenerateDocument} />
       <Route path="/clients" component={Clients} />
+      <Route path="/bulk-generation" component={BulkGeneration} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

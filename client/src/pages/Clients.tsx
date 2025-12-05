@@ -8,8 +8,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { Loader2, Plus, Pencil, Trash2, Building2, Mail, Phone, MapPin } from "lucide-react";
+import { Loader2, Plus, Pencil, Trash2, Building2, Mail, Phone, MapPin, ArrowLeft, PenTool } from "lucide-react";
 import { getLoginUrl } from "@/const";
+import { Link } from "wouter";
 
 export default function Clients() {
   const { user, loading: authLoading } = useAuth();
@@ -129,6 +130,24 @@ export default function Clients() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#F5F1E8] via-[#E8DCC8] to-[#D4C5A9]">
+      {/* Top Navigation Bar */}
+      <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <Link href="/">
+            <div className="flex items-center gap-2 cursor-pointer">
+              <PenTool className="h-6 w-6 text-[#8B7355]" />
+              <span className="text-2xl font-brand font-semibold text-[#3D3020]">Worthy & Co.</span>
+            </div>
+          </Link>
+          <Link href="/dashboard">
+            <Button variant="ghost" className="text-[#8B7355] hover:text-[#6B5D4F] hover:bg-[#F5F1E8]">
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Dashboard
+            </Button>
+          </Link>
+        </div>
+      </header>
+
       <div className="container mx-auto py-12 px-4">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
@@ -219,7 +238,7 @@ export default function Clients() {
                   className="bg-[#8B7355] hover:bg-[#6B5D4F] text-white"
                 >
                   {createMutation.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                  Add Client
+                  {createMutation.isPending ? "Saving..." : "Save Client"}
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -391,7 +410,7 @@ export default function Clients() {
                 className="bg-[#8B7355] hover:bg-[#6B5D4F] text-white"
               >
                 {updateMutation.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                Save Changes
+                {updateMutation.isPending ? "Saving..." : "Save Changes"}
               </Button>
             </DialogFooter>
           </DialogContent>

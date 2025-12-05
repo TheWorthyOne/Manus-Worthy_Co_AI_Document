@@ -151,3 +151,34 @@
 - [x] Test all new document generation
 - [x] Test rate limiting
 - [x] Test PDF export
+
+## Navigation Fix
+- [ ] Add header navigation to Clients page with back to dashboard button
+
+## Bulk Document Generation Feature
+- [x] Design CSV format specification for each document type
+- [x] Add bulkGeneration table to database schema for tracking batch jobs
+- [x] Implement CSV parsing and validation logic
+- [x] Create bulk generation tRPC procedure
+- [x] Add progress tracking for bulk generation jobs
+- [x] Create CSV upload UI component
+- [x] Add bulk generation page with file upload and preview
+- [x] Show progress indicator during bulk generation
+- [x] Display results summary with success/error counts
+- [x] Add CSV template download for each document type
+- [x] Test bulk generation with sample CSV files
+- [x] Add error handling for invalid CSV data
+
+## Clients Page UX Improvements
+- [x] Add header navigation with back to dashboard button
+- [x] Add explicit save button for client forms
+- [x] Show save confirmation toast when client is saved
+- [x] Improve visual feedback for form submission
+
+
+## Pro Features & Paywall
+- [x] Restrict bulk generation to Pro users only
+- [x] Add paywall UI components for locked features
+- [x] Restrict advanced document types (NDA, SOW, Receipt) to Pro users
+- [x] Show upgrade prompts when free users try to access Pro features
+- [x] Add Pro badge/indicator on premium features

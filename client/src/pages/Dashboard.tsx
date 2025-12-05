@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { FileText, FileCheck, Receipt, PenTool, Crown, ArrowRight, Users } from "lucide-react";
+import { FileText, FileCheck, Receipt, PenTool, Crown, ArrowRight, Users, Lock } from "lucide-react";
 import { getLoginUrl } from "@/const";
 import { Link, Redirect } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -187,60 +187,115 @@ export default function Dashboard() {
               </Link>
 
               <Link href="/generate/nda">
-                <Card className="border-2 hover:border-stone-600 transition-all cursor-pointer hover:shadow-lg">
+                <Card className="border-2 hover:border-stone-600 transition-all cursor-pointer hover:shadow-lg relative">
+                  {!isPro && (
+                    <Badge className="absolute top-3 right-3 bg-amber-800 text-white">
+                      <Crown className="h-3 w-3 mr-1" />
+                      Pro
+                    </Badge>
+                  )}
                   <CardHeader>
                     <div className="h-12 w-12 rounded-lg bg-stone-100 flex items-center justify-center mb-4">
                       <FileCheck className="h-6 w-6 text-stone-700" />
                     </div>
-                    <CardTitle>Create NDA</CardTitle>
+                    <CardTitle className="flex items-center gap-2">
+                      Create NDA
+                      {!isPro && <Lock className="h-4 w-4 text-amber-800" />}
+                    </CardTitle>
                     <CardDescription>
                       Generate a comprehensive non-disclosure agreement
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
                     <Button variant="ghost" className="w-full justify-between">
-                      Get Started
-                      <ArrowRight className="h-4 w-4" />
+                      {isPro ? "Get Started" : "Upgrade to Access"}
+                      {isPro ? <ArrowRight className="h-4 w-4" /> : <Crown className="h-4 w-4" />}
                     </Button>
                   </CardContent>
                 </Card>
               </Link>
 
               <Link href="/generate/sow">
-                <Card className="border-2 hover:border-amber-700 transition-all cursor-pointer hover:shadow-lg">
+                <Card className="border-2 hover:border-amber-700 transition-all cursor-pointer hover:shadow-lg relative">
+                  {!isPro && (
+                    <Badge className="absolute top-3 right-3 bg-amber-800 text-white">
+                      <Crown className="h-3 w-3 mr-1" />
+                      Pro
+                    </Badge>
+                  )}
                   <CardHeader>
                     <div className="h-12 w-12 rounded-lg bg-amber-100 flex items-center justify-center mb-4">
                       <FileText className="h-6 w-6 text-amber-800" />
                     </div>
-                    <CardTitle>Create Statement of Work</CardTitle>
+                    <CardTitle className="flex items-center gap-2">
+                      Create Statement of Work
+                      {!isPro && <Lock className="h-4 w-4 text-amber-800" />}
+                    </CardTitle>
                     <CardDescription>
                       Generate a detailed project statement of work
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
                     <Button variant="ghost" className="w-full justify-between">
-                      Get Started
-                      <ArrowRight className="h-4 w-4" />
+                      {isPro ? "Get Started" : "Upgrade to Access"}
+                      {isPro ? <ArrowRight className="h-4 w-4" /> : <Crown className="h-4 w-4" />}
                     </Button>
                   </CardContent>
                 </Card>
               </Link>
 
               <Link href="/generate/receipt">
-                <Card className="border-2 hover:border-amber-700 transition-all cursor-pointer hover:shadow-lg">
+                <Card className="border-2 hover:border-amber-700 transition-all cursor-pointer hover:shadow-lg relative">
+                  {!isPro && (
+                    <Badge className="absolute top-3 right-3 bg-amber-800 text-white">
+                      <Crown className="h-3 w-3 mr-1" />
+                      Pro
+                    </Badge>
+                  )}
                   <CardHeader>
                     <div className="h-12 w-12 rounded-lg bg-amber-50 flex items-center justify-center mb-4">
                       <Receipt className="h-6 w-6 text-amber-700" />
                     </div>
-                    <CardTitle>Create Receipt</CardTitle>
+                    <CardTitle className="flex items-center gap-2">
+                      Create Receipt
+                      {!isPro && <Lock className="h-4 w-4 text-amber-800" />}
+                    </CardTitle>
                     <CardDescription>
                       Generate a professional payment receipt
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
                     <Button variant="ghost" className="w-full justify-between">
-                      Get Started
-                      <ArrowRight className="h-4 w-4" />
+                      {isPro ? "Get Started" : "Upgrade to Access"}
+                      {isPro ? <ArrowRight className="h-4 w-4" /> : <Crown className="h-4 w-4" />}
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
+
+              {/* Bulk Generation Card - Pro Feature */}
+              <Link href="/bulk-generation">
+                <Card className="border-2 border-dashed hover:border-amber-800 transition-all cursor-pointer hover:shadow-lg relative bg-gradient-to-br from-amber-50 to-amber-100">
+                  <Badge className="absolute top-3 right-3 bg-amber-800 text-white">
+                    <Crown className="h-3 w-3 mr-1" />
+                    Pro
+                  </Badge>
+                  <CardHeader>
+                    <div className="h-12 w-12 rounded-lg bg-amber-200 flex items-center justify-center mb-4">
+                      <FileText className="h-6 w-6 text-amber-900" />
+                    </div>
+                    <CardTitle className="flex items-center gap-2">
+                      Bulk Generation
+                      {!isPro && <Lock className="h-4 w-4 text-amber-800" />}
+                    </CardTitle>
+                    <CardDescription>
+                      Generate multiple documents at once from CSV
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Button variant="ghost" className="w-full justify-between bg-white/50 hover:bg-white">
+                      {isPro ? "Get Started" : "Upgrade to Access"}
+                      {isPro ? <ArrowRight className="h-4 w-4" /> : <Crown className="h-4 w-4" />}
                     </Button>
                   </CardContent>
                 </Card>
