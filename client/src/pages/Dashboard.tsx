@@ -185,6 +185,66 @@ export default function Dashboard() {
                   </CardContent>
                 </Card>
               </Link>
+
+              <Link href="/generate/nda">
+                <Card className="border-2 hover:border-stone-600 transition-all cursor-pointer hover:shadow-lg">
+                  <CardHeader>
+                    <div className="h-12 w-12 rounded-lg bg-stone-100 flex items-center justify-center mb-4">
+                      <FileCheck className="h-6 w-6 text-stone-700" />
+                    </div>
+                    <CardTitle>Create NDA</CardTitle>
+                    <CardDescription>
+                      Generate a comprehensive non-disclosure agreement
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Button variant="ghost" className="w-full justify-between">
+                      Get Started
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
+
+              <Link href="/generate/sow">
+                <Card className="border-2 hover:border-amber-700 transition-all cursor-pointer hover:shadow-lg">
+                  <CardHeader>
+                    <div className="h-12 w-12 rounded-lg bg-amber-100 flex items-center justify-center mb-4">
+                      <FileText className="h-6 w-6 text-amber-800" />
+                    </div>
+                    <CardTitle>Create Statement of Work</CardTitle>
+                    <CardDescription>
+                      Generate a detailed project statement of work
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Button variant="ghost" className="w-full justify-between">
+                      Get Started
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
+
+              <Link href="/generate/receipt">
+                <Card className="border-2 hover:border-amber-700 transition-all cursor-pointer hover:shadow-lg">
+                  <CardHeader>
+                    <div className="h-12 w-12 rounded-lg bg-amber-50 flex items-center justify-center mb-4">
+                      <Receipt className="h-6 w-6 text-amber-700" />
+                    </div>
+                    <CardTitle>Create Receipt</CardTitle>
+                    <CardDescription>
+                      Generate a professional payment receipt
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Button variant="ghost" className="w-full justify-between">
+                      Get Started
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
             </div>
           </TabsContent>
 

@@ -39,12 +39,18 @@ export type Subscription = typeof subscriptions.$inferSelect;
 export type InsertSubscription = typeof subscriptions.$inferInsert;
 
 /**
- * Generated documents (proposals, contracts, invoices)
+ * Document types supported by the system
+ */
+export const DOCUMENT_TYPES = ["proposal", "contract", "invoice", "nda", "sow", "receipt"] as const;
+export type DocumentType = typeof DOCUMENT_TYPES[number];
+
+/**
+ * Generated documents (proposals, contracts, invoices, NDAs, SOWs, receipts)
  */
 export const documents = mysqlTable("documents", {
   id: int("id").autoincrement().primaryKey(),
   userId: int("userId").notNull(),
-  type: mysqlEnum("type", ["proposal", "contract", "invoice"]).notNull(),
+  type: mysqlEnum("type", ["proposal", "contract", "invoice", "nda", "sow", "receipt"]).notNull(),
   title: varchar("title", { length: 500 }).notNull(),
   content: text("content").notNull(),
   metadata: text("metadata"), // JSON string for storing input parameters
@@ -97,7 +103,7 @@ export type InsertNotificationLog = typeof notificationLog.$inferInsert;
  */
 export const clients = mysqlTable("clients", {
   id: int("id").autoincrement().primaryKey(),
-  userId: int("userId").notNull(), // Owner of this client record
+  userId: int("userId").notNull(),
   name: varchar("name", { length: 255 }).notNull(),
   email: varchar("email", { length: 320 }),
   company: varchar("company", { length: 255 }),
@@ -117,7 +123,7 @@ export type InsertClient = typeof clients.$inferInsert;
 export const templates = mysqlTable("templates", {
   id: int("id").autoincrement().primaryKey(),
   userId: int("userId").notNull(),
-  type: mysqlEnum("type", ["proposal", "contract", "invoice"]).notNull(),
+  type: mysqlEnum("type", ["proposal", "contract", "invoice", "nda", "sow", "receipt"]).notNull(),
   name: varchar("name", { length: 255 }).notNull(),
   description: text("description"),
   templateData: text("templateData").notNull(), // JSON string of form inputs
@@ -167,7 +173,7 @@ export type InsertEmailDelivery = typeof emailDeliveries.$inferInsert;
  */
 export const payments = mysqlTable("payments", {
   id: int("id").autoincrement().primaryKey(),
-  documentId: int("documentId").notNull(), // Link to invoice document
+  documentId: int("documentId").notNull(),
   stripePaymentIntentId: varchar("stripePaymentIntentId", { length: 255 }),
   stripePaymentLinkId: varchar("stripePaymentLinkId", { length: 255 }),
   amount: int("amount").notNull(), // Amount in cents
@@ -180,3 +186,17 @@ export const payments = mysqlTable("payments", {
 
 export type Payment = typeof payments.$inferSelect;
 export type InsertPayment = typeof payments.$inferInsert;
+
+/**
+ * Rate limiting for API abuse prevention
+ */
+export const rateLimits = mysqlTable("rateLimits", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  action: varchar("action", { length: 50 }).notNull(), // e.g., "document_generate"
+  windowStart: timestamp("windowStart").notNull(),
+  requestCount: int("requestCount").default(1).notNull(),
+});
+
+export type RateLimit = typeof rateLimits.$inferSelect;
+export type InsertRateLimit = typeof rateLimits.$inferInsert;

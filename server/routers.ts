@@ -6,7 +6,7 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { invokeLLM } from "./_core/llm";
-import { getProposalPrompt, getContractPrompt, getInvoicePrompt } from "./aiPrompts";
+import { getProposalPrompt, getContractPrompt, getInvoicePrompt, getNDAPrompt, getSOWPrompt, getReceiptPrompt } from "./aiPrompts";
 import {
   createDocument,
   getDocumentsByUserId,
@@ -17,7 +17,34 @@ import {
   createSubscription,
   getOrCreateUsageTracking,
   incrementUsageCount,
+  checkRateLimit,
+  incrementRateLimit,
 } from "./db";
+
+// Rate limit configuration: max requests per window
+const RATE_LIMIT_CONFIG = {
+  document_generate: { maxRequests: 10, windowMinutes: 60 }, // 10 generations per hour
+};
+
+// Helper to check rate limit
+async function isRateLimited(userId: number, action: string): Promise<{ limited: boolean; retryAfterMinutes?: number }> {
+  const config = RATE_LIMIT_CONFIG[action as keyof typeof RATE_LIMIT_CONFIG];
+  if (!config) return { limited: false };
+  
+  try {
+    const result = await checkRateLimit(userId, action, config.windowMinutes);
+    if (result && result.requestCount >= config.maxRequests) {
+      const windowEnd = new Date(result.windowStart.getTime() + config.windowMinutes * 60 * 1000);
+      const retryAfterMinutes = Math.ceil((windowEnd.getTime() - Date.now()) / 60000);
+      return { limited: true, retryAfterMinutes };
+    }
+    return { limited: false };
+  } catch (error) {
+    // If rate limit check fails, allow the request (fail open)
+    console.error("Rate limit check failed:", error);
+    return { limited: false };
+  }
+}
 
 // Helper to check if user can generate documents based on tier
 async function canGenerateDocument(userId: number): Promise<{ allowed: boolean; reason?: string; currentCount?: number; limit?: number }> {
@@ -112,11 +139,17 @@ export const appRouter = router({
   documents: router({
     generate: protectedProcedure
       .input(z.object({
-        type: z.enum(["proposal", "contract", "invoice"]),
+        type: z.enum(["proposal", "contract", "invoice", "nda", "sow", "receipt"]),
         title: z.string(),
         params: z.record(z.string(), z.any()),
       }))
       .mutation(async ({ ctx, input }) => {
+        // Check rate limit first
+        const rateLimitResult = await isRateLimited(ctx.user.id, "document_generate");
+        if (rateLimitResult.limited) {
+          throw new Error(`Rate limit exceeded. Please try again in ${rateLimitResult.retryAfterMinutes} minutes.`);
+        }
+        
         // Check tier limits
         const canGenerate = await canGenerateDocument(ctx.user.id);
         if (!canGenerate.allowed) {
@@ -131,6 +164,12 @@ export const appRouter = router({
           prompt = getContractPrompt(input.params as any);
         } else if (input.type === "invoice") {
           prompt = getInvoicePrompt(input.params as any);
+        } else if (input.type === "nda") {
+          prompt = getNDAPrompt(input.params as any);
+        } else if (input.type === "sow") {
+          prompt = getSOWPrompt(input.params as any);
+        } else if (input.type === "receipt") {
+          prompt = getReceiptPrompt(input.params as any);
         }
         
         const response = await invokeLLM({
@@ -156,6 +195,9 @@ export const appRouter = router({
         const now = new Date();
         const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
         const newCount = await incrementUsageCount(ctx.user.id, month);
+        
+        // Increment rate limit counter
+        await incrementRateLimit(ctx.user.id, "document_generate");
         
         return {
           content,

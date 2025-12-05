@@ -1,4 +1,4 @@
-import { eq, desc, and } from "drizzle-orm";
+import { eq, desc, and, gte, lt } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { notifyNewUserSignup } from './notifications';
 import { 
@@ -21,7 +21,9 @@ import {
   InsertTemplate,
   InsertSignature,
   InsertEmailDelivery,
-  InsertPayment
+  InsertPayment,
+  rateLimits,
+  InsertRateLimit
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -420,4 +422,73 @@ export async function getPaymentByStripePaymentIntentId(paymentIntentId: string)
   
   const result = await db.select().from(payments).where(eq(payments.stripePaymentIntentId, paymentIntentId)).limit(1);
   return result.length > 0 ? result[0] : undefined;
+}
+
+// ==================== RATE LIMITING ====================
+
+export async function checkRateLimit(userId: number, action: string, windowMinutes: number) {
+  const db = await getDb();
+  if (!db) return null;
+  
+  const windowStart = new Date(Date.now() - windowMinutes * 60 * 1000);
+  
+  const result = await db.select()
+    .from(rateLimits)
+    .where(
+      and(
+        eq(rateLimits.userId, userId),
+        eq(rateLimits.action, action),
+        gte(rateLimits.windowStart, windowStart)
+      )
+    )
+    .limit(1);
+  
+  return result.length > 0 ? result[0] : null;
+}
+
+export async function incrementRateLimit(userId: number, action: string) {
+  const db = await getDb();
+  if (!db) return;
+  
+  const now = new Date();
+  const windowMinutes = 60; // 1 hour window
+  const windowStart = new Date(now.getTime() - windowMinutes * 60 * 1000);
+  
+  // Check if there's an existing window
+  const existing = await db.select()
+    .from(rateLimits)
+    .where(
+      and(
+        eq(rateLimits.userId, userId),
+        eq(rateLimits.action, action),
+        gte(rateLimits.windowStart, windowStart)
+      )
+    )
+    .limit(1);
+  
+  if (existing.length > 0) {
+    // Increment existing counter
+    await db.update(rateLimits)
+      .set({ requestCount: existing[0].requestCount + 1 })
+      .where(eq(rateLimits.id, existing[0].id));
+  } else {
+    // Create new rate limit window
+    await db.insert(rateLimits).values({
+      userId,
+      action,
+      windowStart: now,
+      requestCount: 1,
+    });
+  }
+}
+
+export async function cleanupOldRateLimits(olderThanHours: number = 24) {
+  const db = await getDb();
+  if (!db) return;
+  
+  const cutoff = new Date(Date.now() - olderThanHours * 60 * 60 * 1000);
+  
+  await db.delete(rateLimits).where(
+    lt(rateLimits.windowStart, cutoff)
+  );
 }

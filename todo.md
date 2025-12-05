@@ -139,3 +139,15 @@
 - [x] Implement auto-fill when client is selected
 - [x] Test full client management workflow
 - [x] Update Dashboard navigation to include Clients link
+
+## New Feature Integration (User-Provided Updates)
+- [x] Add 3 new document types (NDA, SOW, Receipt) to schema
+- [x] Create rate limiting table in database
+- [x] Add AI prompts for new document types
+- [x] Implement rate limiting logic (10 docs/hour)
+- [x] Add PDF export functionality
+- [x] Update Dashboard to show all 6 document types
+- [x] Update GenerateDocument page for new types
+- [x] Test all new document generation
+- [x] Test rate limiting
+- [x] Test PDF export
