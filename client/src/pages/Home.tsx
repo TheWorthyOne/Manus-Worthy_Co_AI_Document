@@ -2,7 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { FileText, FileCheck, Receipt, Sparkles, Check, ArrowRight } from "lucide-react";
+import { FileText, FileCheck, Receipt, PenTool, Check, ArrowRight } from "lucide-react";
 import { getLoginUrl } from "@/const";
 import { Link } from "wouter";
 
@@ -10,13 +10,13 @@ export default function Home() {
   const { user, isAuthenticated } = useAuth();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+    <div className="min-h-screen bg-gradient-to-br from-amber-50/30 via-stone-50 to-neutral-100">
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-6 w-6 text-indigo-600" />
-            <span className="text-xl font-bold text-slate-900">Worthy & Co.</span>
+            <PenTool className="h-6 w-6 text-amber-800" />
+            <span className="text-2xl font-brand font-semibold text-amber-900">Worthy & Co.</span>
           </div>
           <div className="flex items-center gap-4">
             {isAuthenticated ? (
@@ -40,7 +40,7 @@ export default function Home() {
           </Badge>
           <h1 className="text-5xl md:text-7xl font-bold text-slate-900 leading-tight">
             Professional Documents in{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-700 to-amber-900">
               Seconds
             </span>
           </h1>
@@ -79,10 +79,10 @@ export default function Home() {
           </p>
           
           <div className="grid md:grid-cols-3 gap-8">
-            <Card className="border-2 hover:border-indigo-200 transition-all hover:shadow-lg">
+            <Card className="border-2 hover:border-amber-200 transition-all hover:shadow-lg">
               <CardHeader>
-                <div className="h-12 w-12 rounded-lg bg-indigo-100 flex items-center justify-center mb-4">
-                  <FileText className="h-6 w-6 text-indigo-600" />
+                <div className="h-12 w-12 rounded-lg bg-amber-100 flex items-center justify-center mb-4">
+                  <FileText className="h-6 w-6 text-amber-800" />
                 </div>
                 <CardTitle>AI Proposals</CardTitle>
                 <CardDescription>
@@ -91,10 +91,10 @@ export default function Home() {
               </CardHeader>
             </Card>
 
-            <Card className="border-2 hover:border-purple-200 transition-all hover:shadow-lg">
+            <Card className="border-2 hover:border-stone-300 transition-all hover:shadow-lg">
               <CardHeader>
-                <div className="h-12 w-12 rounded-lg bg-purple-100 flex items-center justify-center mb-4">
-                  <FileCheck className="h-6 w-6 text-purple-600" />
+                <div className="h-12 w-12 rounded-lg bg-stone-100 flex items-center justify-center mb-4">
+                  <FileCheck className="h-6 w-6 text-stone-700" />
                 </div>
                 <CardTitle>Smart Contracts</CardTitle>
                 <CardDescription>
@@ -103,10 +103,10 @@ export default function Home() {
               </CardHeader>
             </Card>
 
-            <Card className="border-2 hover:border-blue-200 transition-all hover:shadow-lg">
+            <Card className="border-2 hover:border-amber-200 transition-all hover:shadow-lg">
               <CardHeader>
-                <div className="h-12 w-12 rounded-lg bg-blue-100 flex items-center justify-center mb-4">
-                  <Receipt className="h-6 w-6 text-blue-600" />
+                <div className="h-12 w-12 rounded-lg bg-amber-50 flex items-center justify-center mb-4">
+                  <Receipt className="h-6 w-6 text-amber-700" />
                 </div>
                 <CardTitle>Professional Invoices</CardTitle>
                 <CardDescription>
@@ -171,8 +171,8 @@ export default function Home() {
             </Card>
 
             {/* Pro Tier */}
-            <Card className="border-2 border-indigo-600 relative overflow-hidden shadow-xl">
-              <div className="absolute top-0 right-0 bg-indigo-600 text-white px-4 py-1 text-sm font-medium">
+            <Card className="border-2 border-amber-700 relative overflow-hidden shadow-xl">
+              <div className="absolute top-0 right-0 bg-amber-800 text-white px-4 py-1 text-sm font-medium">
                 Most Popular
               </div>
               <CardHeader>
@@ -185,38 +185,38 @@ export default function Home() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <Check className="h-5 w-5 text-indigo-600 mt-0.5" />
+                  <Check className="h-5 w-5 text-amber-700 mt-0.5" />
                   <span className="text-slate-700 font-medium">Unlimited AI-generated documents</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Check className="h-5 w-5 text-indigo-600 mt-0.5" />
+                  <Check className="h-5 w-5 text-amber-700 mt-0.5" />
                   <span className="text-slate-700">All document types</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Check className="h-5 w-5 text-indigo-600 mt-0.5" />
+                  <Check className="h-5 w-5 text-amber-700 mt-0.5" />
                   <span className="text-slate-700">Premium templates</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Check className="h-5 w-5 text-indigo-600 mt-0.5" />
+                  <Check className="h-5 w-5 text-amber-700 mt-0.5" />
                   <span className="text-slate-700 font-medium">Unwatermarked PDF & DOCX export</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Check className="h-5 w-5 text-indigo-600 mt-0.5" />
+                  <Check className="h-5 w-5 text-amber-700 mt-0.5" />
                   <span className="text-slate-700">Document history & storage</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Check className="h-5 w-5 text-indigo-600 mt-0.5" />
+                  <Check className="h-5 w-5 text-amber-700 mt-0.5" />
                   <span className="text-slate-700">Priority support</span>
                 </div>
               </CardContent>
               <CardFooter>
                 {isAuthenticated ? (
                   <Link href="/dashboard" className="w-full">
-                    <Button className="w-full bg-indigo-600 hover:bg-indigo-700">Upgrade to Pro</Button>
+                    <Button className="w-full bg-amber-800 hover:bg-amber-900">Upgrade to Pro</Button>
                   </Link>
                 ) : (
                   <a href={getLoginUrl()} className="w-full">
-                    <Button className="w-full bg-indigo-600 hover:bg-indigo-700">Start Pro Trial</Button>
+                    <Button className="w-full bg-amber-800 hover:bg-amber-900">Start Pro Trial</Button>
                   </a>
                 )}
               </CardFooter>
@@ -226,12 +226,12 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="container mx-auto px-4 py-20 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-3xl my-20">
+      <section className="container mx-auto px-4 py-20 bg-gradient-to-r from-amber-800 to-amber-900 rounded-3xl my-20">
         <div className="max-w-3xl mx-auto text-center space-y-6">
           <h2 className="text-4xl md:text-5xl font-bold text-white">
             Ready to Transform Your Freelance Business?
           </h2>
-          <p className="text-xl text-indigo-100">
+          <p className="text-xl text-amber-100">
             Join thousands of freelancers who save hours every week with AI-powered documents.
           </p>
           {isAuthenticated ? (
@@ -255,8 +255,8 @@ export default function Home() {
         <div className="container mx-auto px-4 py-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-indigo-600" />
-              <span className="font-semibold text-slate-900">Worthy & Co.</span>
+            <PenTool className="h-5 w-5 text-amber-800" />
+            <span className="font-brand font-semibold text-amber-900">Worthy & Co.</span>
             </div>
             <p className="text-sm text-slate-600">
               © 2024 Worthy & Co. All rights reserved.

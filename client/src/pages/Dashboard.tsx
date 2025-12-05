@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { FileText, FileCheck, Receipt, Sparkles, Crown, ArrowRight } from "lucide-react";
+import { FileText, FileCheck, Receipt, PenTool, Crown, ArrowRight } from "lucide-react";
 import { getLoginUrl } from "@/const";
 import { Link, Redirect } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -18,7 +18,7 @@ export default function Dashboard() {
   if (loading || subLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-800"></div>
       </div>
     );
   }
@@ -44,14 +44,14 @@ export default function Dashboard() {
   const isPro = subscription?.tier === 'pro';
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+    <div className="min-h-screen bg-gradient-to-br from-amber-50/30 via-stone-50 to-neutral-100">
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/">
             <div className="flex items-center gap-2 cursor-pointer">
-              <Sparkles className="h-6 w-6 text-indigo-600" />
-              <span className="text-xl font-bold text-slate-900">Worthy & Co.</span>
+              <PenTool className="h-6 w-6 text-amber-800" />
+              <span className="text-2xl font-brand font-semibold text-amber-900">Worthy & Co.</span>
             </div>
           </Link>
           <div className="flex items-center gap-4">
@@ -64,17 +64,17 @@ export default function Dashboard() {
         {/* Usage & Upgrade Banner */}
         <div className="mb-8">
           {isPro ? (
-            <Card className="border-2 border-indigo-200 bg-gradient-to-r from-indigo-50 to-purple-50">
+            <Card className="border-2 border-amber-200 bg-gradient-to-r from-amber-50 to-stone-50">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <Crown className="h-6 w-6 text-indigo-600" />
+                    <Crown className="h-6 w-6 text-amber-800" />
                     <div>
                       <CardTitle>Pro Plan</CardTitle>
                       <CardDescription>Unlimited document generation</CardDescription>
                     </div>
                   </div>
-                  <Badge variant="secondary" className="bg-indigo-600 text-white">
+                  <Badge variant="secondary" className="bg-amber-800 text-white">
                     Active
                   </Badge>
                 </div>
@@ -121,10 +121,10 @@ export default function Dashboard() {
           <TabsContent value="generate" className="space-y-6">
             <div className="grid md:grid-cols-3 gap-6">
               <Link href="/generate/proposal">
-                <Card className="border-2 hover:border-indigo-600 transition-all cursor-pointer hover:shadow-lg">
+                <Card className="border-2 hover:border-amber-700 transition-all cursor-pointer hover:shadow-lg">
                   <CardHeader>
-                    <div className="h-12 w-12 rounded-lg bg-indigo-100 flex items-center justify-center mb-4">
-                      <FileText className="h-6 w-6 text-indigo-600" />
+                    <div className="h-12 w-12 rounded-lg bg-amber-100 flex items-center justify-center mb-4">
+                      <FileText className="h-6 w-6 text-amber-800" />
                     </div>
                     <CardTitle>Create Proposal</CardTitle>
                     <CardDescription>
@@ -141,10 +141,10 @@ export default function Dashboard() {
               </Link>
 
               <Link href="/generate/contract">
-                <Card className="border-2 hover:border-purple-600 transition-all cursor-pointer hover:shadow-lg">
+                <Card className="border-2 hover:border-stone-600 transition-all cursor-pointer hover:shadow-lg">
                   <CardHeader>
-                    <div className="h-12 w-12 rounded-lg bg-purple-100 flex items-center justify-center mb-4">
-                      <FileCheck className="h-6 w-6 text-purple-600" />
+                    <div className="h-12 w-12 rounded-lg bg-stone-100 flex items-center justify-center mb-4">
+                      <FileCheck className="h-6 w-6 text-stone-700" />
                     </div>
                     <CardTitle>Create Contract</CardTitle>
                     <CardDescription>
@@ -161,10 +161,10 @@ export default function Dashboard() {
               </Link>
 
               <Link href="/generate/invoice">
-                <Card className="border-2 hover:border-blue-600 transition-all cursor-pointer hover:shadow-lg">
+                <Card className="border-2 hover:border-amber-700 transition-all cursor-pointer hover:shadow-lg">
                   <CardHeader>
-                    <div className="h-12 w-12 rounded-lg bg-blue-100 flex items-center justify-center mb-4">
-                      <Receipt className="h-6 w-6 text-blue-600" />
+                    <div className="h-12 w-12 rounded-lg bg-amber-50 flex items-center justify-center mb-4">
+                      <Receipt className="h-6 w-6 text-amber-700" />
                     </div>
                     <CardTitle>Create Invoice</CardTitle>
                     <CardDescription>

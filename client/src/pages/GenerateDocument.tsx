@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Sparkles, ArrowLeft, Download, Copy } from "lucide-react";
+import { PenTool, ArrowLeft, Download, Copy } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
@@ -131,14 +131,14 @@ export default function GenerateDocument() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+    <div className="min-h-screen bg-gradient-to-br from-amber-50/30 via-stone-50 to-neutral-100">
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/dashboard">
             <div className="flex items-center gap-2 cursor-pointer">
-              <Sparkles className="h-6 w-6 text-indigo-600" />
-              <span className="text-xl font-bold text-slate-900">Worthy & Co.</span>
+              <PenTool className="h-6 w-6 text-amber-800" />
+              <span className="text-2xl font-brand font-semibold text-amber-900">Worthy & Co.</span>
             </div>
           </Link>
         </div>
