@@ -83,3 +83,8 @@
 - [x] Redesign showcase to look like actual document previews
 - [x] Add proper document formatting (headers, letterhead style)
 - [x] Make examples look like real generated output
+
+## How It Works Section
+- [x] Add How It Works section to landing page
+- [x] Create 3-step visual guide with icons
+- [x] Add clear descriptions for each step

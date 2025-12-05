@@ -68,6 +68,126 @@ export default function Home() {
         </div>
       </section>
 
+      {/* How It Works Section */}
+      <section className="container mx-auto px-4 py-20">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <Badge variant="outline" className="mb-4 border-amber-700 text-amber-800">
+              Simple Process
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+              How It Works
+            </h2>
+            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+              Three simple steps to professional documents. No design skills required.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-12 relative">
+            {/* Connecting Lines (hidden on mobile) */}
+            <div className="hidden md:block absolute top-16 left-1/4 right-1/4 h-0.5 bg-gradient-to-r from-amber-200 via-amber-300 to-amber-200" style={{transform: 'translateY(-50%)'}}></div>
+            
+            {/* Step 1 */}
+            <div className="relative">
+              <div className="flex flex-col items-center text-center space-y-4">
+                {/* Step Number Badge */}
+                <div className="relative">
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-amber-100 to-amber-200 flex items-center justify-center border-4 border-white shadow-lg z-10 relative">
+                    <span className="text-2xl font-bold text-amber-900">1</span>
+                  </div>
+                </div>
+                
+                {/* Icon */}
+                <div className="w-16 h-16 rounded-2xl bg-amber-50 flex items-center justify-center">
+                  <svg className="w-8 h-8 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                
+                {/* Content */}
+                <div>
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">Fill Simple Form</h3>
+                  <p className="text-slate-600">
+                    Enter basic details like client name, project scope, and deliverables. Takes less than 2 minutes.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Step 2 */}
+            <div className="relative">
+              <div className="flex flex-col items-center text-center space-y-4">
+                {/* Step Number Badge */}
+                <div className="relative">
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-amber-200 to-amber-300 flex items-center justify-center border-4 border-white shadow-lg z-10 relative">
+                    <span className="text-2xl font-bold text-amber-900">2</span>
+                  </div>
+                </div>
+                
+                {/* Icon */}
+                <div className="w-16 h-16 rounded-2xl bg-amber-100 flex items-center justify-center">
+                  <svg className="w-8 h-8 text-amber-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                
+                {/* Content */}
+                <div>
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">AI Generates Document</h3>
+                  <p className="text-slate-600">
+                    Our AI instantly creates a professional, persuasive document tailored to your inputs. Magic happens in seconds.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Step 3 */}
+            <div className="relative">
+              <div className="flex flex-col items-center text-center space-y-4">
+                {/* Step Number Badge */}
+                <div className="relative">
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-amber-300 to-amber-400 flex items-center justify-center border-4 border-white shadow-lg z-10 relative">
+                    <span className="text-2xl font-bold text-amber-900">3</span>
+                  </div>
+                </div>
+                
+                {/* Icon */}
+                <div className="w-16 h-16 rounded-2xl bg-amber-100 flex items-center justify-center">
+                  <svg className="w-8 h-8 text-amber-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                </div>
+                
+                {/* Content */}
+                <div>
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">Download & Send</h3>
+                  <p className="text-slate-600">
+                    Review, customize if needed, then download as PDF or Markdown. Send to clients and close deals faster.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* CTA Button */}
+          <div className="text-center mt-16">
+            {isAuthenticated ? (
+              <Link href="/dashboard">
+                <Button size="lg" className="bg-amber-800 hover:bg-amber-900 text-lg px-8 py-6">
+                  Start Generating Now <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
+            ) : (
+              <a href={getLoginUrl()}>
+                <Button size="lg" className="bg-amber-800 hover:bg-amber-900 text-lg px-8 py-6">
+                  Get Started Free <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* Features Section */}
       <section className="container mx-auto px-4 py-20 bg-white/50 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto">
