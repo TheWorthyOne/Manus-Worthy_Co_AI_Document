@@ -232,108 +232,262 @@ export default function Home() {
             See It In Action
           </Badge>
           <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
-            Real Examples from Our AI
+            Real AI-Generated Documents
           </h2>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-            See the quality and professionalism of documents generated in seconds.
+            These are actual examples of what our AI creates for you in seconds.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* Proposal Example */}
-          <Card className="border-2 border-amber-200 hover:shadow-xl transition-all">
-            <CardHeader>
-              <div className="flex items-center justify-between mb-4">
-                <Badge variant="secondary" className="bg-amber-100 text-amber-800">
-                  Proposal
-                </Badge>
-                <FileText className="h-5 w-5 text-amber-700" />
+        <div className="grid lg:grid-cols-3 gap-8">
+          {/* Proposal Example - Document Style */}
+          <div className="group relative">
+            <div className="absolute -top-3 left-4 z-10">
+              <Badge className="bg-amber-800 text-white shadow-lg">
+                AI-Generated Proposal
+              </Badge>
+            </div>
+            <div className="bg-white border-2 border-amber-200 rounded-lg shadow-xl overflow-hidden hover:shadow-2xl transition-all">
+              {/* Document Header */}
+              <div className="bg-gradient-to-r from-amber-50 to-stone-50 px-6 py-4 border-b-2 border-amber-200">
+                <div className="flex items-center gap-2 mb-2">
+                  <PenTool className="h-5 w-5 text-amber-800" />
+                  <span className="font-brand text-lg text-amber-900">Worthy & Co.</span>
+                </div>
+                <p className="text-xs text-slate-500">Professional Proposal</p>
               </div>
-              <CardTitle className="text-lg">Website Redesign Proposal</CardTitle>
-              <CardDescription>For Acme Corporation</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="bg-stone-50 p-4 rounded-lg text-sm text-slate-700 space-y-2 max-h-64 overflow-y-auto">
-                <p className="font-semibold text-amber-900">Executive Summary</p>
-                <p>We propose a comprehensive website redesign to modernize your digital presence and improve user engagement by 40%.</p>
-                <p className="font-semibold text-amber-900 pt-2">Project Scope</p>
-                <p>Complete UI/UX overhaul, responsive design implementation, performance optimization, and SEO enhancement.</p>
-                <p className="font-semibold text-amber-900 pt-2">Deliverables</p>
-                <p>• Modern responsive website<br/>• Mobile-first design<br/>• SEO-optimized content<br/>• Performance analytics</p>
-                <p className="font-semibold text-amber-900 pt-2">Timeline & Investment</p>
-                <p>6 weeks | $12,000</p>
-              </div>
-            </CardContent>
-          </Card>
+              
+              {/* Document Content */}
+              <div className="p-6 space-y-4 max-h-96 overflow-y-auto bg-white">
+                <div>
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">Website Redesign Proposal</h3>
+                  <p className="text-sm text-slate-500">Prepared for: Acme Corporation</p>
+                  <p className="text-sm text-slate-500">Date: {new Date().toLocaleDateString()}</p>
+                </div>
+                
+                <div className="border-t pt-4">
+                  <h4 className="font-semibold text-amber-900 mb-2">Executive Summary</h4>
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    We propose a comprehensive website redesign to modernize your digital presence, 
+                    enhance user experience, and drive a projected 40% increase in customer engagement. 
+                    Our solution combines cutting-edge design principles with proven conversion strategies.
+                  </p>
+                </div>
 
-          {/* Contract Example */}
-          <Card className="border-2 border-stone-300 hover:shadow-xl transition-all">
-            <CardHeader>
-              <div className="flex items-center justify-between mb-4">
-                <Badge variant="secondary" className="bg-stone-100 text-stone-700">
-                  Contract
-                </Badge>
-                <FileCheck className="h-5 w-5 text-stone-700" />
-              </div>
-              <CardTitle className="text-lg">Service Agreement</CardTitle>
-              <CardDescription>Professional & Legally Sound</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="bg-stone-50 p-4 rounded-lg text-sm text-slate-700 space-y-2 max-h-64 overflow-y-auto">
-                <p className="font-semibold text-amber-900">1. Scope of Work</p>
-                <p>The Freelancer agrees to provide web development services including design, development, and deployment.</p>
-                <p className="font-semibold text-amber-900 pt-2">2. Payment Terms</p>
-                <p>50% ($6,000) due upon signing. Remaining 50% due upon project completion and client approval.</p>
-                <p className="font-semibold text-amber-900 pt-2">3. Intellectual Property</p>
-                <p>Upon full payment, all rights transfer to the Client. Freelancer retains portfolio rights.</p>
-                <p className="font-semibold text-amber-900 pt-2">4. Timeline</p>
-                <p>Project completion within 6 weeks from contract signing.</p>
-              </div>
-            </CardContent>
-          </Card>
+                <div className="border-t pt-4">
+                  <h4 className="font-semibold text-amber-900 mb-2">Project Scope</h4>
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    Complete UI/UX overhaul, responsive design implementation across all devices, 
+                    performance optimization for sub-2-second load times, comprehensive SEO enhancement, 
+                    and integration of modern analytics tracking.
+                  </p>
+                </div>
 
-          {/* Invoice Example */}
-          <Card className="border-2 border-amber-200 hover:shadow-xl transition-all">
-            <CardHeader>
-              <div className="flex items-center justify-between mb-4">
-                <Badge variant="secondary" className="bg-amber-50 text-amber-700">
-                  Invoice
-                </Badge>
-                <Receipt className="h-5 w-5 text-amber-700" />
+                <div className="border-t pt-4">
+                  <h4 className="font-semibold text-amber-900 mb-2">Key Deliverables</h4>
+                  <ul className="text-sm text-slate-700 space-y-1 ml-4">
+                    <li>• Modern, conversion-optimized homepage</li>
+                    <li>• Mobile-first responsive design</li>
+                    <li>• SEO-optimized content structure</li>
+                    <li>• Performance analytics dashboard</li>
+                    <li>• 30 days post-launch support</li>
+                  </ul>
+                </div>
+
+                <div className="border-t pt-4 bg-amber-50 -mx-6 px-6 py-4 mt-4">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <p className="text-sm text-slate-600">Timeline</p>
+                      <p className="font-semibold text-slate-900">6 weeks</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-sm text-slate-600">Investment</p>
+                      <p className="text-2xl font-bold text-amber-900">$12,000</p>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <CardTitle className="text-lg">Professional Invoice</CardTitle>
-              <CardDescription>INV-2024-001</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="bg-stone-50 p-4 rounded-lg text-sm text-slate-700 space-y-2 max-h-64 overflow-y-auto">
-                <div className="flex justify-between font-semibold text-amber-900 border-b pb-2">
-                  <span>Description</span>
-                  <span>Amount</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Website Design</span>
-                  <span>$4,500</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Frontend Development</span>
-                  <span>$5,000</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Backend Integration</span>
-                  <span>$3,500</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>SEO Optimization</span>
-                  <span>$1,500</span>
-                </div>
-                <div className="flex justify-between font-bold text-amber-900 border-t pt-2 mt-2">
-                  <span>Total Due</span>
-                  <span>$14,500</span>
-                </div>
-                <p className="text-xs text-slate-500 pt-2">Payment due: Net 30 days</p>
+            </div>
+          </div>
+
+          {/* Contract Example - Document Style */}
+          <div className="group relative">
+            <div className="absolute -top-3 left-4 z-10">
+              <Badge className="bg-stone-700 text-white shadow-lg">
+                AI-Generated Contract
+              </Badge>
+            </div>
+            <div className="bg-white border-2 border-stone-300 rounded-lg shadow-xl overflow-hidden hover:shadow-2xl transition-all">
+              {/* Document Header */}
+              <div className="bg-gradient-to-r from-stone-50 to-slate-50 px-6 py-4 border-b-2 border-stone-300">
+                <h3 className="font-bold text-lg text-slate-900">SERVICE AGREEMENT</h3>
+                <p className="text-xs text-slate-500 mt-1">Freelance Services Contract</p>
               </div>
-            </CardContent>
-          </Card>
+              
+              {/* Document Content */}
+              <div className="p-6 space-y-4 max-h-96 overflow-y-auto bg-white text-sm">
+                <div className="space-y-2">
+                  <p className="text-slate-700"><strong>Contract Date:</strong> {new Date().toLocaleDateString()}</p>
+                  <p className="text-slate-700"><strong>Between:</strong> Jane Smith (Freelancer)</p>
+                  <p className="text-slate-700"><strong>And:</strong> Acme Corporation (Client)</p>
+                </div>
+
+                <div className="border-t pt-4">
+                  <h4 className="font-semibold text-stone-800 mb-2">1. SCOPE OF WORK</h4>
+                  <p className="text-slate-700 leading-relaxed">
+                    The Freelancer agrees to provide professional web development services including, 
+                    but not limited to: website design, frontend and backend development, quality assurance testing, 
+                    and deployment to production servers. All work shall be performed in accordance with industry 
+                    best practices and client specifications.
+                  </p>
+                </div>
+
+                <div className="border-t pt-4">
+                  <h4 className="font-semibold text-stone-800 mb-2">2. PAYMENT TERMS</h4>
+                  <p className="text-slate-700 leading-relaxed">
+                    Total project fee: $12,000 USD. Payment schedule: 50% ($6,000) due upon contract signing, 
+                    remaining 50% ($6,000) due upon project completion and client approval. Late payments 
+                    shall incur a 1.5% monthly interest charge.
+                  </p>
+                </div>
+
+                <div className="border-t pt-4">
+                  <h4 className="font-semibold text-stone-800 mb-2">3. INTELLECTUAL PROPERTY RIGHTS</h4>
+                  <p className="text-slate-700 leading-relaxed">
+                    Upon receipt of full payment, all intellectual property rights, including copyrights and 
+                    source code, shall transfer to the Client. The Freelancer retains the right to display 
+                    the work in their professional portfolio.
+                  </p>
+                </div>
+
+                <div className="border-t pt-4">
+                  <h4 className="font-semibold text-stone-800 mb-2">4. PROJECT TIMELINE</h4>
+                  <p className="text-slate-700 leading-relaxed">
+                    Project shall be completed within 6 weeks from the contract signing date. Timeline 
+                    extensions due to client delays or scope changes shall be documented and agreed upon in writing.
+                  </p>
+                </div>
+
+                <div className="border-t pt-4">
+                  <h4 className="font-semibold text-stone-800 mb-2">5. TERMINATION CLAUSE</h4>
+                  <p className="text-slate-700 leading-relaxed">
+                    Either party may terminate this agreement with 14 days written notice. Client shall 
+                    compensate Freelancer for all work completed up to the termination date.
+                  </p>
+                </div>
+
+                <div className="border-t pt-4 mt-6">
+                  <div className="grid grid-cols-2 gap-4 text-xs text-slate-500">
+                    <div>
+                      <p>_______________________</p>
+                      <p className="mt-1">Freelancer Signature</p>
+                    </div>
+                    <div>
+                      <p>_______________________</p>
+                      <p className="mt-1">Client Signature</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Invoice Example - Document Style */}
+          <div className="group relative">
+            <div className="absolute -top-3 left-4 z-10">
+              <Badge className="bg-amber-800 text-white shadow-lg">
+                AI-Generated Invoice
+              </Badge>
+            </div>
+            <div className="bg-white border-2 border-amber-200 rounded-lg shadow-xl overflow-hidden hover:shadow-2xl transition-all">
+              {/* Document Header */}
+              <div className="bg-gradient-to-r from-amber-800 to-amber-900 px-6 py-6 text-white">
+                <div className="flex justify-between items-start">
+                  <div>
+                    <h3 className="text-2xl font-bold font-brand">INVOICE</h3>
+                    <p className="text-amber-100 text-sm mt-1">Worthy & Co.</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-sm text-amber-100">Invoice #</p>
+                    <p className="font-mono font-bold">INV-2024-001</p>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Document Content */}
+              <div className="p-6 space-y-4 max-h-96 overflow-y-auto bg-white">
+                <div className="grid grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <p className="text-xs text-slate-500 uppercase font-semibold mb-1">Bill To</p>
+                    <p className="font-semibold text-slate-900">Acme Corporation</p>
+                    <p className="text-slate-600">123 Business Ave</p>
+                    <p className="text-slate-600">New York, NY 10001</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-xs text-slate-500 uppercase font-semibold mb-1">Invoice Date</p>
+                    <p className="text-slate-900">{new Date().toLocaleDateString()}</p>
+                    <p className="text-xs text-slate-500 uppercase font-semibold mt-2 mb-1">Due Date</p>
+                    <p className="text-slate-900">{new Date(Date.now() + 30*24*60*60*1000).toLocaleDateString()}</p>
+                  </div>
+                </div>
+
+                <div className="border-t-2 border-amber-200 pt-4 mt-4">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="border-b border-stone-200">
+                        <th className="text-left py-2 text-slate-600 font-semibold">Description</th>
+                        <th className="text-right py-2 text-slate-600 font-semibold">Qty</th>
+                        <th className="text-right py-2 text-slate-600 font-semibold">Rate</th>
+                        <th className="text-right py-2 text-slate-600 font-semibold">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-slate-700">
+                      <tr className="border-b border-stone-100">
+                        <td className="py-3">Website Design & Mockups</td>
+                        <td className="text-right">1</td>
+                        <td className="text-right">$4,500</td>
+                        <td className="text-right font-semibold">$4,500</td>
+                      </tr>
+                      <tr className="border-b border-stone-100">
+                        <td className="py-3">Frontend Development</td>
+                        <td className="text-right">1</td>
+                        <td className="text-right">$5,000</td>
+                        <td className="text-right font-semibold">$5,000</td>
+                      </tr>
+                      <tr className="border-b border-stone-100">
+                        <td className="py-3">Backend Integration</td>
+                        <td className="text-right">1</td>
+                        <td className="text-right">$3,500</td>
+                        <td className="text-right font-semibold">$3,500</td>
+                      </tr>
+                      <tr className="border-b border-stone-100">
+                        <td className="py-3">SEO Optimization</td>
+                        <td className="text-right">1</td>
+                        <td className="text-right">$1,500</td>
+                        <td className="text-right font-semibold">$1,500</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="bg-amber-50 -mx-6 px-6 py-4 mt-4 border-t-2 border-amber-200">
+                  <div className="flex justify-between items-center">
+                    <span className="text-slate-700 font-semibold">Subtotal</span>
+                    <span className="text-slate-900 font-semibold">$14,500</span>
+                  </div>
+                  <div className="flex justify-between items-center mt-2 pt-2 border-t border-amber-200">
+                    <span className="text-lg font-bold text-amber-900">TOTAL DUE</span>
+                    <span className="text-2xl font-bold text-amber-900">$14,500</span>
+                  </div>
+                </div>
+
+                <div className="text-xs text-slate-500 mt-4 pt-4 border-t">
+                  <p className="font-semibold mb-1">Payment Terms: Net 30 days</p>
+                  <p>Please make payment via bank transfer or check. Thank you for your business!</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -78,3 +78,8 @@
 - [x] Create sample proposal content
 - [x] Create sample contract content
 - [x] Create sample invoice content
+
+## Showcase Section Improvements
+- [x] Redesign showcase to look like actual document previews
+- [x] Add proper document formatting (headers, letterhead style)
+- [x] Make examples look like real generated output
