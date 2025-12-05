@@ -1,4 +1,4 @@
-import { eq, and, desc } from "drizzle-orm";
+import { eq, desc, and } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { notifyNewUserSignup } from './notifications';
 import { 
@@ -8,10 +8,20 @@ import {
   subscriptions, 
   usageTracking, 
   notificationLog,
+  clients,
+  templates,
+  signatures,
+  emailDeliveries,
+  payments,
   InsertDocument,
   InsertSubscription,
   InsertUsageTracking,
-  InsertNotificationLog
+  InsertNotificationLog,
+  InsertClient,
+  InsertTemplate,
+  InsertSignature,
+  InsertEmailDelivery,
+  InsertPayment
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -239,4 +249,175 @@ export async function logNotification(log: InsertNotificationLog) {
   if (!db) throw new Error("Database not available");
   
   await db.insert(notificationLog).values(log);
+}
+
+
+// ==================== CLIENT MANAGEMENT ====================
+
+export async function createClient(client: InsertClient) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(clients).values(client);
+  return result;
+}
+
+export async function getClientsByUserId(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(clients).where(eq(clients.userId, userId)).orderBy(desc(clients.createdAt));
+}
+
+export async function getClientById(clientId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(clients).where(eq(clients.id, clientId)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function updateClient(clientId: number, updates: Partial<InsertClient>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(clients).set(updates).where(eq(clients.id, clientId));
+}
+
+export async function deleteClient(clientId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.delete(clients).where(eq(clients.id, clientId));
+}
+
+// ==================== TEMPLATE MANAGEMENT ====================
+
+export async function createTemplate(template: InsertTemplate) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(templates).values(template);
+  return result;
+}
+
+export async function getTemplatesByUserId(userId: number, type?: "proposal" | "contract" | "invoice") {
+  const db = await getDb();
+  if (!db) return [];
+  
+  if (type) {
+    return await db.select().from(templates)
+      .where(and(eq(templates.userId, userId), eq(templates.type, type)))
+      .orderBy(desc(templates.createdAt));
+  }
+  
+  return await db.select().from(templates)
+    .where(eq(templates.userId, userId))
+    .orderBy(desc(templates.createdAt));
+}
+
+export async function getTemplateById(templateId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(templates).where(eq(templates.id, templateId)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function updateTemplate(templateId: number, updates: Partial<InsertTemplate>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(templates).set(updates).where(eq(templates.id, templateId));
+}
+
+export async function deleteTemplate(templateId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.delete(templates).where(eq(templates.id, templateId));
+}
+
+// ==================== E-SIGNATURE ====================
+
+export async function createSignature(signature: InsertSignature) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(signatures).values(signature);
+  return result;
+}
+
+export async function getSignaturesByDocumentId(documentId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(signatures).where(eq(signatures.documentId, documentId)).orderBy(desc(signatures.signedAt));
+}
+
+// ==================== EMAIL DELIVERY ====================
+
+export async function createEmailDelivery(delivery: InsertEmailDelivery) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(emailDeliveries).values(delivery);
+  return result;
+}
+
+export async function getEmailDeliveriesByDocumentId(documentId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(emailDeliveries).where(eq(emailDeliveries.documentId, documentId)).orderBy(desc(emailDeliveries.sentAt));
+}
+
+export async function updateEmailDeliveryStatus(deliveryId: number, status: "sent" | "delivered" | "opened" | "failed", openedAt?: Date) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const updates: any = { status };
+  if (openedAt) {
+    updates.openedAt = openedAt;
+  }
+  
+  await db.update(emailDeliveries).set(updates).where(eq(emailDeliveries.id, deliveryId));
+}
+
+// ==================== PAYMENT TRACKING ====================
+
+export async function createPayment(payment: InsertPayment) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(payments).values(payment);
+  return result;
+}
+
+export async function getPaymentByDocumentId(documentId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(payments).where(eq(payments.documentId, documentId)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function updatePaymentStatus(paymentId: number, status: "pending" | "paid" | "failed" | "refunded", paidAt?: Date) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const updates: any = { status };
+  if (paidAt) {
+    updates.paidAt = paidAt;
+  }
+  
+  await db.update(payments).set(updates).where(eq(payments.id, paymentId));
+}
+
+export async function getPaymentByStripePaymentIntentId(paymentIntentId: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(payments).where(eq(payments.stripePaymentIntentId, paymentIntentId)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
 }

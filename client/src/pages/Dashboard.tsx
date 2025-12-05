@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { FileText, FileCheck, Receipt, PenTool, Crown, ArrowRight } from "lucide-react";
+import { FileText, FileCheck, Receipt, PenTool, Crown, ArrowRight, Users } from "lucide-react";
 import { getLoginUrl } from "@/const";
 import { Link, Redirect } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -55,6 +55,12 @@ export default function Dashboard() {
             </div>
           </Link>
           <div className="flex items-center gap-4">
+            <Link href="/clients">
+              <Button variant="ghost" className="text-amber-800 hover:text-amber-900 hover:bg-amber-50">
+                <Users className="w-4 h-4 mr-2" />
+                Clients
+              </Button>
+            </Link>
             <span className="text-sm text-slate-600">Welcome, {user?.name || user?.email}</span>
           </div>
         </div>

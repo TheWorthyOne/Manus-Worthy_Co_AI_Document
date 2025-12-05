@@ -15,6 +15,13 @@
       "when": 1764958040913,
       "tag": "0001_left_psynapse",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1764962839704,
+      "tag": "0002_shocking_slipstream",
+      "breakpoints": true
     }
   ]
 }

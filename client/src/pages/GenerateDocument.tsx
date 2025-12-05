@@ -5,7 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { PenTool, ArrowLeft, Download, Copy } from "lucide-react";
+import { PenTool, ArrowLeft, Download, Copy, Users } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
@@ -19,9 +20,11 @@ export default function GenerateDocument() {
   const [generatedContent, setGeneratedContent] = useState("");
   const [isEditing, setIsEditing] = useState(false);
   const [editedContent, setEditedContent] = useState("");
+  const [selectedClientId, setSelectedClientId] = useState<string>("");
   
   const docType = location.split("/").pop() as DocumentType;
   const generateMutation = trpc.documents.generate.useMutation();
+  const { data: clients } = trpc.clients.list.useQuery(undefined, { enabled: !!user });
 
   // Form states for different document types
   const [proposalForm, setProposalForm] = useState({
@@ -160,6 +163,52 @@ export default function GenerateDocument() {
               <CardDescription>{getDocumentDescription()}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
+              {/* Client Selector */}
+              {clients && clients.length > 0 && (
+                <div className="space-y-2 pb-4 border-b">
+                  <Label htmlFor="client-select" className="flex items-center gap-2">
+                    <Users className="w-4 h-4" />
+                    Quick Fill from Saved Client
+                  </Label>
+                  <Select value={selectedClientId} onValueChange={(value) => {
+                    setSelectedClientId(value);
+                    const client = clients.find(c => c.id.toString() === value);
+                    if (client) {
+                      // Auto-fill based on document type
+                      if (docType === "proposal") {
+                        setProposalForm(prev => ({
+                          ...prev,
+                          clientName: client.company || client.name,
+                        }));
+                      } else if (docType === "contract") {
+                        setContractForm(prev => ({
+                          ...prev,
+                          clientName: client.company || client.name,
+                        }));
+                      } else if (docType === "invoice") {
+                        setInvoiceForm(prev => ({
+                          ...prev,
+                          clientName: client.company || client.name,
+                          clientAddress: client.address || "",
+                        }));
+                      }
+                      toast.success(`Auto-filled from ${client.name}`);
+                    }
+                  }}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a client to auto-fill..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {clients.map((client) => (
+                        <SelectItem key={client.id} value={client.id.toString()}>
+                          {client.name} {client.company && `(${client.company})`}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+
               {docType === "proposal" && (
                 <>
                   <div className="space-y-2">
