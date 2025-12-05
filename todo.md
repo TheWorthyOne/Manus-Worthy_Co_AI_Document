@@ -72,3 +72,9 @@
 - [x] Replace sparkles icon with professional business symbol
 - [x] Fix remaining "FreelanceFlow AI" references
 - [x] Update all gradient backgrounds to match new palette
+
+## Landing Page Enhancements
+- [x] Add document showcase section with examples
+- [x] Create sample proposal content
+- [x] Create sample contract content
+- [x] Create sample invoice content

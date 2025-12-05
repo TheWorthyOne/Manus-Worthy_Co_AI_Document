@@ -225,6 +225,118 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Document Showcase Section */}
+      <section className="container mx-auto px-4 py-20">
+        <div className="text-center mb-16">
+          <Badge variant="outline" className="mb-4 border-amber-700 text-amber-800">
+            See It In Action
+          </Badge>
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+            Real Examples from Our AI
+          </h2>
+          <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+            See the quality and professionalism of documents generated in seconds.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {/* Proposal Example */}
+          <Card className="border-2 border-amber-200 hover:shadow-xl transition-all">
+            <CardHeader>
+              <div className="flex items-center justify-between mb-4">
+                <Badge variant="secondary" className="bg-amber-100 text-amber-800">
+                  Proposal
+                </Badge>
+                <FileText className="h-5 w-5 text-amber-700" />
+              </div>
+              <CardTitle className="text-lg">Website Redesign Proposal</CardTitle>
+              <CardDescription>For Acme Corporation</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="bg-stone-50 p-4 rounded-lg text-sm text-slate-700 space-y-2 max-h-64 overflow-y-auto">
+                <p className="font-semibold text-amber-900">Executive Summary</p>
+                <p>We propose a comprehensive website redesign to modernize your digital presence and improve user engagement by 40%.</p>
+                <p className="font-semibold text-amber-900 pt-2">Project Scope</p>
+                <p>Complete UI/UX overhaul, responsive design implementation, performance optimization, and SEO enhancement.</p>
+                <p className="font-semibold text-amber-900 pt-2">Deliverables</p>
+                <p>• Modern responsive website<br/>• Mobile-first design<br/>• SEO-optimized content<br/>• Performance analytics</p>
+                <p className="font-semibold text-amber-900 pt-2">Timeline & Investment</p>
+                <p>6 weeks | $12,000</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Contract Example */}
+          <Card className="border-2 border-stone-300 hover:shadow-xl transition-all">
+            <CardHeader>
+              <div className="flex items-center justify-between mb-4">
+                <Badge variant="secondary" className="bg-stone-100 text-stone-700">
+                  Contract
+                </Badge>
+                <FileCheck className="h-5 w-5 text-stone-700" />
+              </div>
+              <CardTitle className="text-lg">Service Agreement</CardTitle>
+              <CardDescription>Professional & Legally Sound</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="bg-stone-50 p-4 rounded-lg text-sm text-slate-700 space-y-2 max-h-64 overflow-y-auto">
+                <p className="font-semibold text-amber-900">1. Scope of Work</p>
+                <p>The Freelancer agrees to provide web development services including design, development, and deployment.</p>
+                <p className="font-semibold text-amber-900 pt-2">2. Payment Terms</p>
+                <p>50% ($6,000) due upon signing. Remaining 50% due upon project completion and client approval.</p>
+                <p className="font-semibold text-amber-900 pt-2">3. Intellectual Property</p>
+                <p>Upon full payment, all rights transfer to the Client. Freelancer retains portfolio rights.</p>
+                <p className="font-semibold text-amber-900 pt-2">4. Timeline</p>
+                <p>Project completion within 6 weeks from contract signing.</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Invoice Example */}
+          <Card className="border-2 border-amber-200 hover:shadow-xl transition-all">
+            <CardHeader>
+              <div className="flex items-center justify-between mb-4">
+                <Badge variant="secondary" className="bg-amber-50 text-amber-700">
+                  Invoice
+                </Badge>
+                <Receipt className="h-5 w-5 text-amber-700" />
+              </div>
+              <CardTitle className="text-lg">Professional Invoice</CardTitle>
+              <CardDescription>INV-2024-001</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="bg-stone-50 p-4 rounded-lg text-sm text-slate-700 space-y-2 max-h-64 overflow-y-auto">
+                <div className="flex justify-between font-semibold text-amber-900 border-b pb-2">
+                  <span>Description</span>
+                  <span>Amount</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Website Design</span>
+                  <span>$4,500</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Frontend Development</span>
+                  <span>$5,000</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Backend Integration</span>
+                  <span>$3,500</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>SEO Optimization</span>
+                  <span>$1,500</span>
+                </div>
+                <div className="flex justify-between font-bold text-amber-900 border-t pt-2 mt-2">
+                  <span>Total Due</span>
+                  <span>$14,500</span>
+                </div>
+                <p className="text-xs text-slate-500 pt-2">Payment due: Net 30 days</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="container mx-auto px-4 py-20 bg-gradient-to-r from-amber-800 to-amber-900 rounded-3xl my-20">
         <div className="max-w-3xl mx-auto text-center space-y-6">
