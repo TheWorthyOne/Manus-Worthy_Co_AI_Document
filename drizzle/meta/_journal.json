@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "mysql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1764957026998,
+      "tag": "0000_productive_power_pack",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1764958040913,
+      "tag": "0001_left_psynapse",
+      "breakpoints": true
+    }
+  ]
 }

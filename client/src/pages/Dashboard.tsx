@@ -1,0 +1,202 @@
+import { useAuth } from "@/_core/hooks/useAuth";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { FileText, FileCheck, Receipt, Sparkles, Crown, ArrowRight } from "lucide-react";
+import { getLoginUrl } from "@/const";
+import { Link, Redirect } from "wouter";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
+
+export default function Dashboard() {
+  const { user, isAuthenticated, loading } = useAuth();
+  const { data: subscription, isLoading: subLoading } = trpc.subscription.getStatus.useQuery();
+  const createCheckout = trpc.stripe.createCheckoutSession.useMutation();
+
+  if (loading || subLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    window.location.href = getLoginUrl();
+    return null;
+  }
+
+  const handleUpgrade = async () => {
+    try {
+      const result = await createCheckout.mutateAsync({ productKey: "PRO_MONTHLY" });
+      if (result.url) {
+        window.open(result.url, '_blank');
+      }
+      toast.success("Redirecting to checkout...");
+    } catch (error: any) {
+      toast.error(error.message || "Failed to create checkout session");
+    }
+  };
+
+  const usagePercentage = subscription?.limit === -1 ? 0 : ((subscription?.documentsThisMonth || 0) / (subscription?.limit || 3)) * 100;
+  const isPro = subscription?.tier === 'pro';
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+      {/* Header */}
+      <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <Link href="/">
+            <div className="flex items-center gap-2 cursor-pointer">
+              <Sparkles className="h-6 w-6 text-indigo-600" />
+              <span className="text-xl font-bold text-slate-900">Worthy & Co.</span>
+            </div>
+          </Link>
+          <div className="flex items-center gap-4">
+            <span className="text-sm text-slate-600">Welcome, {user?.name || user?.email}</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="container mx-auto px-4 py-8 max-w-6xl">
+        {/* Usage & Upgrade Banner */}
+        <div className="mb-8">
+          {isPro ? (
+            <Card className="border-2 border-indigo-200 bg-gradient-to-r from-indigo-50 to-purple-50">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <Crown className="h-6 w-6 text-indigo-600" />
+                    <div>
+                      <CardTitle>Pro Plan</CardTitle>
+                      <CardDescription>Unlimited document generation</CardDescription>
+                    </div>
+                  </div>
+                  <Badge variant="secondary" className="bg-indigo-600 text-white">
+                    Active
+                  </Badge>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-slate-600">
+                  You've generated <strong>{subscription?.documentsThisMonth || 0}</strong> documents this month.
+                </p>
+              </CardContent>
+            </Card>
+          ) : (
+            <Card className="border-2 border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <CardTitle>Free Plan</CardTitle>
+                    <CardDescription>
+                      {subscription?.documentsThisMonth || 0} of {subscription?.limit || 3} documents used this month
+                    </CardDescription>
+                  </div>
+                  <Button onClick={handleUpgrade} disabled={createCheckout.isPending}>
+                    <Crown className="mr-2 h-4 w-4" />
+                    Upgrade to Pro
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <Progress value={usagePercentage} className="h-2" />
+                <p className="text-sm text-slate-600">
+                  Upgrade to Pro for unlimited generations, premium templates, and unwatermarked exports.
+                </p>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+
+        {/* Main Content */}
+        <Tabs defaultValue="generate" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="generate">Generate Document</TabsTrigger>
+            <TabsTrigger value="history">Document History</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="generate" className="space-y-6">
+            <div className="grid md:grid-cols-3 gap-6">
+              <Link href="/generate/proposal">
+                <Card className="border-2 hover:border-indigo-600 transition-all cursor-pointer hover:shadow-lg">
+                  <CardHeader>
+                    <div className="h-12 w-12 rounded-lg bg-indigo-100 flex items-center justify-center mb-4">
+                      <FileText className="h-6 w-6 text-indigo-600" />
+                    </div>
+                    <CardTitle>Create Proposal</CardTitle>
+                    <CardDescription>
+                      Generate a persuasive project proposal with AI
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Button variant="ghost" className="w-full justify-between">
+                      Get Started
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
+
+              <Link href="/generate/contract">
+                <Card className="border-2 hover:border-purple-600 transition-all cursor-pointer hover:shadow-lg">
+                  <CardHeader>
+                    <div className="h-12 w-12 rounded-lg bg-purple-100 flex items-center justify-center mb-4">
+                      <FileCheck className="h-6 w-6 text-purple-600" />
+                    </div>
+                    <CardTitle>Create Contract</CardTitle>
+                    <CardDescription>
+                      Generate a legally-sound service agreement
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Button variant="ghost" className="w-full justify-between">
+                      Get Started
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
+
+              <Link href="/generate/invoice">
+                <Card className="border-2 hover:border-blue-600 transition-all cursor-pointer hover:shadow-lg">
+                  <CardHeader>
+                    <div className="h-12 w-12 rounded-lg bg-blue-100 flex items-center justify-center mb-4">
+                      <Receipt className="h-6 w-6 text-blue-600" />
+                    </div>
+                    <CardTitle>Create Invoice</CardTitle>
+                    <CardDescription>
+                      Generate a professional itemized invoice
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Button variant="ghost" className="w-full justify-between">
+                      Get Started
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="history">
+            <Card>
+              <CardHeader>
+                <CardTitle>Document History</CardTitle>
+                <CardDescription>View and manage your generated documents</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-center text-slate-500 py-12">
+                  Your document history will appear here after you generate your first document.
+                </p>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </div>
+  );
+}
