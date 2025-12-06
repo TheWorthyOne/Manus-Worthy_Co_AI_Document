@@ -2,6 +2,7 @@ import { COOKIE_NAME } from "@shared/const";
 import { stripeRouter } from "./stripeRouters";
 import { clientRouter, templateRouter, emailRouter, signatureRouter, paymentRouter } from "./featureRouters";
 import { bulkGenerationRouter } from "./bulkGenerationRouter";
+import { blogRouter } from "./blogRouter";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
@@ -103,6 +104,7 @@ export const appRouter = router({
   signatures: signatureRouter,
   payments: paymentRouter,
   bulkGeneration: bulkGenerationRouter,
+  blog: blogRouter,
 
   subscription: router({
     getStatus: protectedProcedure.query(async ({ ctx }) => {

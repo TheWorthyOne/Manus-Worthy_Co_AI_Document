@@ -4,11 +4,14 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { HelmetProvider } from "react-helmet-async";
 import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
 import GenerateDocument from "./pages/GenerateDocument";
 import Clients from "./pages/Clients";
 import BulkGeneration from "./pages/BulkGeneration";
+import Blog from "./pages/Blog";
+import BlogArticle from "./pages/BlogArticle";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -19,6 +22,8 @@ function Router() {
       <Route path="/generate/:type" component={GenerateDocument} />
       <Route path="/clients" component={Clients} />
       <Route path="/bulk-generation" component={BulkGeneration} />
+      <Route path="/blog" component={Blog} />
+      <Route path="/blog/:slug" component={BlogArticle} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -34,6 +39,7 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
+      <HelmetProvider>
       <ThemeProvider
         defaultTheme="light"
         // switchable
@@ -43,6 +49,7 @@ function App() {
           <Router />
         </TooltipProvider>
       </ThemeProvider>
+      </HelmetProvider>
     </ErrorBoundary>
   );
 }

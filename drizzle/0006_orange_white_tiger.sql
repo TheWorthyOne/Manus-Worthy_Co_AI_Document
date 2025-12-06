@@ -1,0 +1,21 @@
+CREATE TABLE `blogPosts` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`slug` varchar(255) NOT NULL,
+	`title` varchar(500) NOT NULL,
+	`excerpt` text NOT NULL,
+	`content` text NOT NULL,
+	`coverImage` varchar(500),
+	`authorId` int NOT NULL,
+	`category` varchar(100) NOT NULL,
+	`tags` text,
+	`metaTitle` varchar(150),
+	`metaDescription` varchar(320),
+	`readTimeMinutes` int NOT NULL DEFAULT 5,
+	`viewCount` int NOT NULL DEFAULT 0,
+	`published` boolean NOT NULL DEFAULT false,
+	`publishedAt` timestamp,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `blogPosts_id` PRIMARY KEY(`id`),
+	CONSTRAINT `blogPosts_slug_unique` UNIQUE(`slug`)
+);

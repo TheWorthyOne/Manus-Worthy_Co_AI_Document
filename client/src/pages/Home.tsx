@@ -20,6 +20,9 @@ export default function Home() {
             <span className="text-2xl font-brand font-semibold text-amber-900">Worthy & Co.</span>
           </div>
           <div className="flex items-center gap-4">
+            <Link href="/blog">
+              <Button variant="ghost">Blog</Button>
+            </Link>
             {isAuthenticated ? (
               <Link href="/dashboard">
                 <Button>Go to Dashboard</Button>

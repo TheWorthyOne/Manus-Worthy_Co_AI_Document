@@ -43,6 +43,13 @@
       "when": 1764975517493,
       "tag": "0005_dusty_pretty_boy",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1764984074066,
+      "tag": "0006_orange_white_tiger",
+      "breakpoints": true
     }
   ]
 }

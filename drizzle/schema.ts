@@ -220,3 +220,30 @@ export const bulkGenerations = mysqlTable("bulkGenerations", {
 
 export type BulkGeneration = typeof bulkGenerations.$inferSelect;
 export type InsertBulkGeneration = typeof bulkGenerations.$inferInsert;
+
+
+/**
+ * Blog posts for content marketing and SEO
+ */
+export const blogPosts = mysqlTable("blogPosts", {
+  id: int("id").autoincrement().primaryKey(),
+  slug: varchar("slug", { length: 255 }).notNull().unique(),
+  title: varchar("title", { length: 500 }).notNull(),
+  excerpt: text("excerpt").notNull(), // Short description for listing pages
+  content: text("content").notNull(), // Full markdown content
+  coverImage: varchar("coverImage", { length: 500 }), // URL to cover image
+  authorId: int("authorId").notNull(),
+  category: varchar("category", { length: 100 }).notNull(), // e.g., "Tips", "Guides", "News"
+  tags: text("tags"), // JSON array of tags
+  metaTitle: varchar("metaTitle", { length: 150 }), // SEO title tag
+  metaDescription: varchar("metaDescription", { length: 320 }), // SEO meta description
+  readTimeMinutes: int("readTimeMinutes").default(5).notNull(),
+  viewCount: int("viewCount").default(0).notNull(),
+  published: boolean("published").default(false).notNull(),
+  publishedAt: timestamp("publishedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type BlogPost = typeof blogPosts.$inferSelect;
+export type InsertBlogPost = typeof blogPosts.$inferInsert;
