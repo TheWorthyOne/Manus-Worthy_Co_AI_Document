@@ -247,3 +247,23 @@ export const blogPosts = mysqlTable("blogPosts", {
 
 export type BlogPost = typeof blogPosts.$inferSelect;
 export type InsertBlogPost = typeof blogPosts.$inferInsert;
+
+
+/**
+ * Document templates for Pro users to save and reuse
+ */
+export const documentTemplates = mysqlTable("documentTemplates", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  name: varchar("name", { length: 255 }).notNull(), // User-friendly template name
+  description: text("description"), // Optional description
+  documentType: mysqlEnum("documentType", DOCUMENT_TYPES).notNull(),
+  templateData: text("templateData").notNull(), // JSON string of form fields
+  isDefault: boolean("isDefault").default(false).notNull(), // Mark as default template for this doc type
+  usageCount: int("usageCount").default(0).notNull(), // Track how many times used
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type DocumentTemplate = typeof documentTemplates.$inferSelect;
+export type InsertDocumentTemplate = typeof documentTemplates.$inferInsert;

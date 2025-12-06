@@ -300,6 +300,34 @@ export default function Dashboard() {
                   </CardContent>
                 </Card>
               </Link>
+
+              {/* Templates Card - Pro Feature */}
+              <Link href="/templates">
+                <Card className="border-2 border-dashed hover:border-amber-800 transition-all cursor-pointer hover:shadow-lg relative bg-gradient-to-br from-purple-50 to-purple-100">
+                  <Badge className="absolute top-3 right-3 bg-purple-800 text-white">
+                    <Crown className="h-3 w-3 mr-1" />
+                    Pro
+                  </Badge>
+                  <CardHeader>
+                    <div className="h-12 w-12 rounded-lg bg-purple-200 flex items-center justify-center mb-4">
+                      <FileText className="h-6 w-6 text-purple-900" />
+                    </div>
+                    <CardTitle className="flex items-center gap-2">
+                      My Templates
+                      {!isPro && <Lock className="h-4 w-4 text-purple-800" />}
+                    </CardTitle>
+                    <CardDescription>
+                      Save and reuse your favorite document configurations
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Button variant="ghost" className="w-full justify-between bg-white/50 hover:bg-white">
+                      {isPro ? "View Templates" : "Upgrade to Access"}
+                      {isPro ? <ArrowRight className="h-4 w-4" /> : <Crown className="h-4 w-4" />}
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
             </div>
           </TabsContent>
 

@@ -12,6 +12,7 @@ import Clients from "./pages/Clients";
 import BulkGeneration from "./pages/BulkGeneration";
 import Blog from "./pages/Blog";
 import BlogArticle from "./pages/BlogArticle";
+import Templates from "./pages/Templates";
 import Analytics from "./components/Analytics";
 
 function Router() {
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/generate/:type" component={GenerateDocument} />
       <Route path="/clients" component={Clients} />
       <Route path="/bulk-generation" component={BulkGeneration} />
+      <Route path="/templates" component={Templates} />
       <Route path="/blog" component={Blog} />
       <Route path="/blog/:slug" component={BlogArticle} />
       <Route path={"/404"} component={NotFound} />

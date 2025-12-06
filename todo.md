@@ -216,3 +216,17 @@
 - [x] Add custom events for key user actions
 - [x] Test analytics tracking in development
 - [x] Create setup documentation for Google Analytics
+
+## Document Templates Library (Pro Feature)
+- [x] Add documentTemplates table to database schema
+- [x] Create templates CRUD operations in db.ts
+- [x] Add templates router with tRPC procedures
+- [x] Restrict templates feature to Pro users only
+- [x] Create Templates management page
+- [x] Add "Save as Template" button to document generation
+- [x] Add template selector to document generation forms
+- [x] Implement template preview functionality
+- [x] Add template editing and deletion
+- [x] Track template usage with analytics
+- [x] Test templates CRUD operations
+- [x] Verify Pro-only access control

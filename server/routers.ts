@@ -3,6 +3,7 @@ import { stripeRouter } from "./stripeRouters";
 import { clientRouter, templateRouter, emailRouter, signatureRouter, paymentRouter } from "./featureRouters";
 import { bulkGenerationRouter } from "./bulkGenerationRouter";
 import { blogRouter } from "./blogRouter";
+import { templatesRouter } from "./templatesRouter";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
@@ -100,6 +101,7 @@ export const appRouter = router({
   stripe: stripeRouter,
   clients: clientRouter,
   templates: templateRouter,
+  documentTemplates: templatesRouter,
   email: emailRouter,
   signatures: signatureRouter,
   payments: paymentRouter,
