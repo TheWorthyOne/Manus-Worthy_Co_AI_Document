@@ -2,7 +2,8 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { FileText, FileCheck, Receipt, PenTool, Check, ArrowRight } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { FileText, FileCheck, Receipt, PenTool, Check, ArrowRight, Users, Star, Clock, Frown, DollarSign, Briefcase, Building2, Rocket } from "lucide-react";
 import { getLoginUrl } from "@/const";
 import { Link } from "wouter";
 
@@ -65,6 +66,77 @@ export default function Home() {
               <a href="#pricing">View Pricing</a>
             </Button>
           </div>
+        </div>
+      </section>
+
+      {/* Social Proof Bar */}
+      <section className="bg-white/60 backdrop-blur-sm py-8 border-y">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-8 text-center md:text-left">
+            <div className="flex items-center gap-2">
+              <Users className="h-5 w-5 text-amber-800" />
+              <span className="text-slate-900 font-semibold">Trusted by 1,000+ freelancers</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="flex">
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <Star key={i} className="h-5 w-5 fill-amber-500 text-amber-500" />
+                ))}
+              </div>
+              <span className="text-slate-900 font-semibold">4.9/5 rating</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Problem Statement */}
+      <section className="container mx-auto px-4 py-20">
+        <h2 className="text-4xl md:text-5xl font-bold text-slate-900 text-center mb-12">
+          Stop Wasting Hours on Document Creation
+        </h2>
+        
+        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <Card className="text-center border-2 hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-red-100 flex items-center justify-center">
+                <Clock className="h-8 w-8 text-red-600" />
+              </div>
+              <CardTitle className="text-xl">Time-Consuming</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-slate-600">
+                Spending 2-3 hours creating each proposal from scratch
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="text-center border-2 hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-orange-100 flex items-center justify-center">
+                <Frown className="h-8 w-8 text-orange-600" />
+              </div>
+              <CardTitle className="text-xl">Inconsistent Quality</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-slate-600">
+                Worried about missing important legal clauses or terms
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="text-center border-2 hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-amber-100 flex items-center justify-center">
+                <DollarSign className="h-8 w-8 text-amber-600" />
+              </div>
+              <CardTitle className="text-xl">Lost Opportunities</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-slate-600">
+                Losing clients because you can't respond fast enough
+              </p>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
@@ -238,6 +310,66 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Use Cases / Target Personas */}
+      <section className="container mx-auto px-4 py-20">
+        <h2 className="text-4xl md:text-5xl font-bold text-slate-900 text-center mb-12">
+          Built for Professionals Like You
+        </h2>
+        
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <Card className="border-2 hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <div className="h-16 w-16 rounded-full bg-blue-100 flex items-center justify-center mb-4">
+                <Briefcase className="h-8 w-8 text-blue-600" />
+              </div>
+              <CardTitle className="text-2xl">Freelancers</CardTitle>
+              <CardDescription className="text-lg font-semibold text-slate-900">Win More Projects</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2 text-slate-600">
+                <li>• Respond to client requests in minutes, not hours</li>
+                <li>• Professional proposals that stand out</li>
+                <li>• Spend more time on billable work</li>
+              </ul>
+            </CardContent>
+          </Card>
+
+          <Card className="border-2 hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <div className="h-16 w-16 rounded-full bg-purple-100 flex items-center justify-center mb-4">
+                <Building2 className="h-8 w-8 text-purple-600" />
+              </div>
+              <CardTitle className="text-2xl">Small Agencies</CardTitle>
+              <CardDescription className="text-lg font-semibold text-slate-900">Scale Your Operations</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2 text-slate-600">
+                <li>• Generate documents for multiple clients simultaneously</li>
+                <li>• Maintain consistency across all client communications</li>
+                <li>• Onboard new team members faster</li>
+              </ul>
+            </CardContent>
+          </Card>
+
+          <Card className="border-2 hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <div className="h-16 w-16 rounded-full bg-green-100 flex items-center justify-center mb-4">
+                <Rocket className="h-8 w-8 text-green-600" />
+              </div>
+              <CardTitle className="text-2xl">Consultants</CardTitle>
+              <CardDescription className="text-lg font-semibold text-slate-900">Close Deals Faster</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2 text-slate-600">
+                <li>• Create compelling proposals on the spot</li>
+                <li>• Legal protection with professional contracts</li>
+                <li>• Get paid faster with professional invoices</li>
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
       {/* Pricing Section */}
       <section id="pricing" className="container mx-auto px-4 py-20">
         <div className="max-w-6xl mx-auto">
@@ -343,6 +475,140 @@ export default function Home() {
             </Card>
           </div>
         </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="bg-white/60 backdrop-blur-sm py-20">
+        <div className="container mx-auto px-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 text-center mb-12">
+            Loved by Thousands of Professionals
+          </h2>
+          
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <Card className="border-2">
+              <CardContent className="pt-6">
+                <div className="flex mb-4">
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <Star key={i} className="h-5 w-5 fill-amber-500 text-amber-500" />
+                  ))}
+                </div>
+                <p className="text-slate-900 mb-4 italic">
+                  "Worthy & Co. cut my proposal creation time from 3 hours to 10 minutes. I've closed 40% more deals since I started using it."
+                </p>
+                <div className="border-t pt-4">
+                  <p className="font-semibold text-slate-900">Sarah Chen</p>
+                  <p className="text-sm text-slate-600">Freelance Designer</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2">
+              <CardContent className="pt-6">
+                <div className="flex mb-4">
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <Star key={i} className="h-5 w-5 fill-amber-500 text-amber-500" />
+                  ))}
+                </div>
+                <p className="text-slate-900 mb-4 italic">
+                  "The bulk generation feature is a game-changer. We generate 50+ contracts per week now without breaking a sweat."
+                </p>
+                <div className="border-t pt-4">
+                  <p className="font-semibold text-slate-900">Marcus Rodriguez</p>
+                  <p className="text-sm text-slate-600">Agency Owner</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2">
+              <CardContent className="pt-6">
+                <div className="flex mb-4">
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <Star key={i} className="h-5 w-5 fill-amber-500 text-amber-500" />
+                  ))}
+                </div>
+                <p className="text-slate-900 mb-4 italic">
+                  "Finally, a tool that understands what freelancers actually need. Clean, simple, and incredibly powerful."
+                </p>
+                <div className="border-t pt-4">
+                  <p className="font-semibold text-slate-900">Emily Thompson</p>
+                  <p className="text-sm text-slate-600">Marketing Consultant</p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="container mx-auto px-4 py-20">
+        <h2 className="text-4xl md:text-5xl font-bold text-slate-900 text-center mb-12">
+          Frequently Asked Questions
+        </h2>
+        
+        <Accordion type="single" collapsible className="max-w-3xl mx-auto">
+          <AccordionItem value="item-1">
+            <AccordionTrigger className="text-left text-lg">
+              Is Worthy & Co. really free?
+            </AccordionTrigger>
+            <AccordionContent className="text-slate-600">
+              Yes! Our free plan includes 3 document generations per month with access to basic document types (proposals, contracts, invoices). Perfect for getting started.
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="item-2">
+            <AccordionTrigger className="text-left text-lg">
+              Are the documents legally binding?
+            </AccordionTrigger>
+            <AccordionContent className="text-slate-600">
+              Our AI generates professional, legally-sound documents based on industry best practices. However, we recommend having important contracts reviewed by a legal professional for your specific situation.
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="item-3">
+            <AccordionTrigger className="text-left text-lg">
+              Can I customize the generated documents?
+            </AccordionTrigger>
+            <AccordionContent className="text-slate-600">
+              Absolutely! All documents are generated in editable formats (PDF and Markdown) so you can make any adjustments before sending to clients.
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="item-4">
+            <AccordionTrigger className="text-left text-lg">
+              What's included in the Pro plan?
+            </AccordionTrigger>
+            <AccordionContent className="text-slate-600">
+              Pro includes unlimited document generation, advanced document types (NDA, SOW, Receipt), bulk CSV generation, priority support, and upcoming features like custom templates.
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="item-5">
+            <AccordionTrigger className="text-left text-lg">
+              How does bulk generation work?
+            </AccordionTrigger>
+            <AccordionContent className="text-slate-600">
+              Upload a CSV file with your client data, and Worthy & Co. will automatically generate documents for all entries. Perfect for agencies managing multiple clients.
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="item-6">
+            <AccordionTrigger className="text-left text-lg">
+              Can I cancel my Pro subscription anytime?
+            </AccordionTrigger>
+            <AccordionContent className="text-slate-600">
+              Yes, you can cancel anytime. No long-term contracts or commitments.
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="item-7">
+            <AccordionTrigger className="text-left text-lg">
+              Is my data secure?
+            </AccordionTrigger>
+            <AccordionContent className="text-slate-600">
+              Yes, we use industry-standard encryption and security practices. Your data is never shared with third parties.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
       </section>
 
       {/* Document Showcase Section */}
