@@ -204,3 +204,15 @@
 - [x] Add blog navigation link to header
 - [x] Implement related articles section
 - [x] Add social sharing buttons for blog posts
+
+## Google Analytics Integration
+- [x] Install react-ga4 package for Google Analytics 4
+- [x] Create Analytics component with GA initialization
+- [x] Add GA_MEASUREMENT_ID environment variable
+- [x] Track page views on route changes
+- [x] Track blog article views with article metadata
+- [x] Track conversion events (sign up, document generation, upgrade to Pro)
+- [x] Track outbound link clicks
+- [x] Add custom events for key user actions
+- [x] Test analytics tracking in development
+- [x] Create setup documentation for Google Analytics

@@ -11,6 +11,7 @@ import { Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { Streamdown } from "streamdown";
+import { trackDocumentGeneration } from "@/lib/analytics";
 
 type DocumentType = "proposal" | "contract" | "invoice" | "nda" | "sow" | "receipt";
 
@@ -150,6 +151,9 @@ export default function GenerateDocument() {
       setGeneratedContent(result.content);
       setEditedContent(result.content);
       toast.success("Document generated successfully!");
+      
+      // Track document generation
+      trackDocumentGeneration(docType);
       
       if (result.usage.limit && result.usage.limit !== -1 && result.usage.current >= result.usage.limit) {
         toast.warning("You've reached your free tier limit. Upgrade to Pro for unlimited generations!");

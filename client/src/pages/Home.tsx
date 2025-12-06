@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { FileText, FileCheck, Receipt, PenTool, Check, ArrowRight, Users, Star, Clock, Frown, DollarSign, Briefcase, Building2, Rocket } from "lucide-react";
 import { getLoginUrl } from "@/const";
+import { trackCTA, trackPricingView } from "@/lib/analytics";
 import { Link } from "wouter";
 
 export default function Home() {
@@ -60,14 +61,16 @@ export default function Home() {
               </Link>
             ) : (
               <a href={getLoginUrl()}>
-                <Button size="lg" className="text-lg px-8 py-6">
+                <Button size="lg" className="text-lg px-8 py-6" onClick={() => trackCTA('Hero', 'Get Started')}>
                   Start Free Trial <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </a>
             )}
-            <Button size="lg" variant="outline" className="text-lg px-8 py-6" asChild>
-              <a href="#pricing">View Pricing</a>
-            </Button>
+            <a href="#pricing">
+              <Button size="lg" variant="outline" className="text-lg px-8 py-6" onClick={() => trackPricingView()}>
+                View Pricing
+              </Button>
+            </a>
           </div>
         </div>
       </section>

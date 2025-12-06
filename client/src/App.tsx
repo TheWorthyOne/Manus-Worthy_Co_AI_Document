@@ -12,6 +12,7 @@ import Clients from "./pages/Clients";
 import BulkGeneration from "./pages/BulkGeneration";
 import Blog from "./pages/Blog";
 import BlogArticle from "./pages/BlogArticle";
+import Analytics from "./components/Analytics";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -45,6 +46,7 @@ function App() {
         // switchable
       >
         <TooltipProvider>
+          <Analytics />
           <Toaster />
           <Router />
         </TooltipProvider>

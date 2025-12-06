@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -7,6 +8,7 @@ import { Link, useParams } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Helmet } from "react-helmet-async";
 import { Streamdown } from "streamdown";
+import { trackBlogView } from "@/lib/analytics";
 
 export default function BlogArticle() {
   const { isAuthenticated } = useAuth();
@@ -14,6 +16,13 @@ export default function BlogArticle() {
   const slug = params.slug as string;
   
   const { data: post, isLoading } = trpc.blog.getBySlug.useQuery({ slug });
+
+  // Track blog article view
+  useEffect(() => {
+    if (post) {
+      trackBlogView(post.slug, post.title, post.category);
+    }
+  }, [post]);
 
   if (isLoading) {
     return (
