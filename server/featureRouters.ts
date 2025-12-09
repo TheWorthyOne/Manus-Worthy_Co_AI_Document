@@ -497,3 +497,8 @@ export const paymentRouter = router({
       return await getPaymentByDocumentId(input.documentId);
     }),
 });
+
+
+// ==================== NEWSLETTER ROUTER ====================
+
+export { newsletterRouter } from "./newsletterRouter";

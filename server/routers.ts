@@ -1,6 +1,6 @@
 import { COOKIE_NAME } from "@shared/const";
 import { stripeRouter } from "./stripeRouters";
-import { clientRouter, templateRouter, emailRouter, signatureRouter, paymentRouter } from "./featureRouters";
+import { clientRouter, templateRouter, emailRouter, signatureRouter, paymentRouter, newsletterRouter } from "./featureRouters";
 import { bulkGenerationRouter } from "./bulkGenerationRouter";
 import { blogRouter } from "./blogRouter";
 import { templatesRouter } from "./templatesRouter";
@@ -101,6 +101,7 @@ export const appRouter = router({
   stripe: stripeRouter,
   clients: clientRouter,
   templates: templateRouter,
+  newsletter: newsletterRouter,
   documentTemplates: templatesRouter,
   email: emailRouter,
   signatures: signatureRouter,

@@ -280,3 +280,19 @@ export const documentTemplates = mysqlTable("documentTemplates", {
 export type DocumentTemplate = typeof documentTemplates.$inferSelect;
 export type InsertDocumentTemplate = typeof documentTemplates.$inferInsert;
 
+/**
+ * Newsletter subscribers for weekly freelance tips
+ */
+export const newsletterSubscribers = mysqlTable("newsletterSubscribers", {
+  id: int("id").autoincrement().primaryKey(),
+  email: varchar("email", { length: 320 }).notNull().unique(),
+  status: mysqlEnum("status", ["pending", "active", "unsubscribed"]).default("active").notNull(),
+  source: varchar("source", { length: 100 }), // e.g., "blog_article", "blog_listing", "landing_page"
+  subscribedAt: timestamp("subscribedAt").defaultNow().notNull(),
+  unsubscribedAt: timestamp("unsubscribedAt"),
+  confirmationToken: varchar("confirmationToken", { length: 64 }), // For double opt-in
+  confirmedAt: timestamp("confirmedAt"),
+});
+
+export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
+export type InsertNewsletterSubscriber = typeof newsletterSubscribers.$inferInsert;

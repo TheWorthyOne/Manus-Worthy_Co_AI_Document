@@ -9,6 +9,7 @@ import { trpc } from "@/lib/trpc";
 import { Helmet } from "react-helmet-async";
 import { Streamdown } from "streamdown";
 import { trackBlogView } from "@/lib/analytics";
+import { NewsletterSubscribe } from "@/components/NewsletterSubscribe";
 
 export default function BlogArticle() {
   const { isAuthenticated } = useAuth();
@@ -223,6 +224,11 @@ export default function BlogArticle() {
                 </div>
               </div>
             )}
+
+            {/* Newsletter Subscription */}
+            <div className="mb-12">
+              <NewsletterSubscribe source="blog_article" variant="default" />
+            </div>
 
             {/* CTA Section */}
             <div className="bg-gradient-to-r from-amber-800 to-amber-900 rounded-2xl p-8 text-center space-y-4">

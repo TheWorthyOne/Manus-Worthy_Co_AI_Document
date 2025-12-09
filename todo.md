@@ -263,3 +263,14 @@
 - [x] Create seed script to add article to database
 - [x] Verify article appears correctly on blog
 - [x] Test article page and SEO metadata
+
+## Newsletter Subscription Feature
+- [x] Add newsletterSubscribers table to database schema
+- [x] Create newsletter subscription tRPC procedures
+- [x] Create NewsletterSubscribe component with email form
+- [x] Add subscription form to bottom of blog article pages
+- [x] Add subscription form to blog listing page
+- [x] Implement double opt-in confirmation (optional)
+- [x] Add success/error toast notifications
+- [x] Track newsletter signups with analytics
+- [x] Test subscription flow end-to-end

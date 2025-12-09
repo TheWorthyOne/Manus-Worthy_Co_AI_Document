@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE IF NOT EXISTS newsletterSubscribers (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  email VARCHAR(320) NOT NULL UNIQUE,\n  status ENUM('pending', 'active', 'unsubscribed') NOT NULL DEFAULT 'active',\n  source VARCHAR(100),\n  subscribedAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  unsubscribedAt TIMESTAMP NULL,\n  confirmationToken VARCHAR(64),\n  confirmedAt TIMESTAMP NULL\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user GNTng9tzeGKNPYE.root --database aFrdaoTCpFAS78GtLFLvAr --execute CREATE TABLE IF NOT EXISTS newsletterSubscribers (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  email VARCHAR(320) NOT NULL UNIQUE,\n  status ENUM('pending', 'active', 'unsubscribed') NOT NULL DEFAULT 'active',\n  source VARCHAR(100),\n  subscribedAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  unsubscribedAt TIMESTAMP NULL,\n  confirmationToken VARCHAR(64),\n  confirmedAt TIMESTAMP NULL\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 236
+}

@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { PenTool, Clock, ArrowRight, Calendar } from "lucide-react";
 import { getLoginUrl } from "@/const";
+import { NewsletterSubscribe } from "@/components/NewsletterSubscribe";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Helmet } from "react-helmet-async";
@@ -159,6 +160,11 @@ export default function Blog() {
               </a>
             )}
           </div>
+        </section>
+
+        {/* Newsletter Subscription */}
+        <section className="container mx-auto px-4 py-16">
+          <NewsletterSubscribe source="blog_listing" variant="default" />
         </section>
 
         {/* Footer */}
