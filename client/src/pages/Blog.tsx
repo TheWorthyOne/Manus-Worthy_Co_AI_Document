@@ -170,7 +170,7 @@ export default function Blog() {
                 <span className="font-brand font-semibold text-amber-900">Worthy & Co.</span>
               </div>
               <p className="text-sm text-slate-600">
-                © 2024 Worthy & Co. All rights reserved.
+                © 2025 Worthy & Co. All rights reserved.
               </p>
             </div>
           </div>

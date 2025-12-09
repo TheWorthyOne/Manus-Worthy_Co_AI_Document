@@ -608,7 +608,7 @@ export default function GenerateDocument() {
                       id="timeline"
                       value={sowForm.timeline}
                       onChange={(e) => setSowForm({ ...sowForm, timeline: e.target.value })}
-                      placeholder="8 weeks starting March 1, 2024"
+                      placeholder="8 weeks starting March 1, 2025"
                     />
                   </div>
                   <div className="space-y-2">

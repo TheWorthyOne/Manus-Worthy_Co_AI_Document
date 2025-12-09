@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE blogPosts SET title = '10 Proposal Writing Tips That Win More Clients in 2025', slug = '10-proposal-writing-tips-win-clients-2025', metaTitle = '10 Proposal Writing Tips That Win More Clients in 2025 | Worthy & Co.' WHERE slug = '10-proposal-writing-tips-win-clients-2024';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user GNTng9tzeGKNPYE.root --database aFrdaoTCpFAS78GtLFLvAr --execute UPDATE blogPosts SET title = '10 Proposal Writing Tips That Win More Clients in 2025', slug = '10-proposal-writing-tips-win-clients-2025', metaTitle = '10 Proposal Writing Tips That Win More Clients in 2025 | Worthy & Co.' WHERE slug = '10-proposal-writing-tips-win-clients-2024';",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 162
+}
