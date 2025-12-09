@@ -246,3 +246,9 @@
 - [x] Track email opens and link clicks
 - [ ] Test email delivery with real addresses
 - [ ] Verify delivery status updates work correctly
+
+## Landing Page Header Improvements
+- [x] Add "Features" navigation link to header
+- [x] Add prominent "Sign Up" button to header
+- [x] Make Features link scroll to features section on landing page
+- [x] Style Sign Up button to stand out from other navigation items

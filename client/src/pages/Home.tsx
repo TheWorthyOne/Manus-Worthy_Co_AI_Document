@@ -21,6 +21,12 @@ export default function Home() {
             <span className="text-2xl font-brand font-semibold text-amber-900">Worthy & Co.</span>
           </div>
           <div className="flex items-center gap-4">
+            <a href="#features">
+              <Button variant="ghost">Features</Button>
+            </a>
+            <a href="#pricing">
+              <Button variant="ghost">Pricing</Button>
+            </a>
             <Link href="/blog">
               <Button variant="ghost">Blog</Button>
             </Link>
@@ -29,9 +35,14 @@ export default function Home() {
                 <Button>Go to Dashboard</Button>
               </Link>
             ) : (
-              <a href={getLoginUrl()}>
-                <Button>Sign In</Button>
-              </a>
+              <>
+                <a href={getLoginUrl()}>
+                  <Button variant="ghost">Sign In</Button>
+                </a>
+                <a href={getLoginUrl()}>
+                  <Button className="bg-amber-600 hover:bg-amber-700">Sign Up Free</Button>
+                </a>
+              </>
             )}
           </div>
         </div>
@@ -267,7 +278,7 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="container mx-auto px-4 py-20 bg-white/50 backdrop-blur-sm">
+      <section id="features" className="container mx-auto px-4 py-20 bg-white/50 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl font-bold text-center text-slate-900 mb-4">
             Everything You Need to Close Deals Faster
