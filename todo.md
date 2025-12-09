@@ -257,3 +257,9 @@
 - [x] Update blog post date from 2024 to 2025
 - [x] Update footer copyright year from 2024 to 2025
 - [x] Check all other instances of 2024 and update to 2025
+
+## New Blog Post - Freelance Contracts
+- [x] Write comprehensive SEO-optimized article on contract writing
+- [x] Create seed script to add article to database
+- [x] Verify article appears correctly on blog
+- [x] Test article page and SEO metadata
