@@ -155,14 +155,26 @@ export type InsertSignature = typeof signatures.$inferInsert;
  */
 export const emailDeliveries = mysqlTable("emailDeliveries", {
   id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(), // User who sent the email
   documentId: int("documentId").notNull(),
   recipientEmail: varchar("recipientEmail", { length: 320 }).notNull(),
   recipientName: varchar("recipientName", { length: 255 }),
+  ccEmails: text("ccEmails"), // JSON array of CC email addresses
+  bccEmails: text("bccEmails"), // JSON array of BCC email addresses
   subject: varchar("subject", { length: 500 }).notNull(),
-  status: mysqlEnum("status", ["sent", "delivered", "opened", "failed"]).default("sent").notNull(),
-  sentAt: timestamp("sentAt").defaultNow().notNull(),
-  openedAt: timestamp("openedAt"),
-  errorMessage: text("errorMessage"),
+  message: text("message").notNull(), // Custom message from sender
+  documentUrl: varchar("documentUrl", { length: 1000 }).notNull(), // URL to the document
+  trackingId: varchar("trackingId", { length: 100 }).notNull().unique(), // Unique ID for tracking
+  status: mysqlEnum("status", ["pending", "sent", "delivered", "opened", "failed", "bounced"]).default("pending").notNull(),
+  sentAt: timestamp("sentAt"),
+  deliveredAt: timestamp("deliveredAt"),
+  openedAt: timestamp("openedAt"), // First time email was opened
+  openCount: int("openCount").default(0).notNull(), // Number of times opened
+  clickedAt: timestamp("clickedAt"), // First time link was clicked
+  clickCount: int("clickCount").default(0).notNull(), // Number of times clicked
+  errorMessage: text("errorMessage"), // Error details if failed
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
 
 export type EmailDelivery = typeof emailDeliveries.$inferSelect;
@@ -267,3 +279,4 @@ export const documentTemplates = mysqlTable("documentTemplates", {
 
 export type DocumentTemplate = typeof documentTemplates.$inferSelect;
 export type InsertDocumentTemplate = typeof documentTemplates.$inferInsert;
+

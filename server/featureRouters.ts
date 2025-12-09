@@ -20,7 +20,10 @@ import {
   getPaymentByDocumentId,
   updatePaymentStatus,
   getDocumentById,
+  getDb,
 } from "./db";
+import { emailDeliveries } from "../drizzle/schema";
+import { eq, desc } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import Stripe from "stripe";
 import { ENV } from "./_core/env";
@@ -208,55 +211,169 @@ export const templateRouter = router({
 
 // ==================== EMAIL DELIVERY ROUTER ====================
 
+// Import email service functions
+import { sendDocumentEmail, generateTrackingId } from "./emailService";
+
 export const emailRouter = router({
-  // Send document via email
+  /**
+   * Send a document via email with full tracking
+   */
   send: protectedProcedure
     .input(
       z.object({
         documentId: z.number(),
         recipientEmail: z.string().email(),
         recipientName: z.string().optional(),
-        message: z.string().optional(),
+        ccEmails: z.array(z.string().email()).optional(),
+        bccEmails: z.array(z.string().email()).optional(),
+        subject: z.string().min(1).max(500),
+        message: z.string().min(1),
       })
     )
     .mutation(async ({ ctx, input }) => {
-      // Verify document ownership
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+
+      // Get the document
       const document = await getDocumentById(input.documentId, ctx.user.id);
       if (!document) {
-        throw new TRPCError({ code: "NOT_FOUND", message: "Document not found" });
+        throw new TRPCError({ code: "NOT_FOUND", message: "Document not found or access denied" });
       }
-      
-      // TODO: Implement actual email sending via external service
-      // For now, we'll just record the delivery attempt
-      
-      const subject = `${document.type.charAt(0).toUpperCase() + document.type.slice(1)} from ${ctx.user.name || "Worthy & Co."}`;
-      
-      await createEmailDelivery({
+
+      // Generate tracking ID
+      const trackingId = generateTrackingId();
+
+      // Create email delivery record
+      await db.insert(emailDeliveries).values({
+        userId: ctx.user.id,
         documentId: input.documentId,
         recipientEmail: input.recipientEmail,
         recipientName: input.recipientName,
-        subject,
-        status: "sent",
+        ccEmails: input.ccEmails ? JSON.stringify(input.ccEmails) : null,
+        bccEmails: input.bccEmails ? JSON.stringify(input.bccEmails) : null,
+        subject: input.subject,
+        message: input.message,
+        documentUrl: document.s3Url || "",
+        trackingId,
+        status: "pending",
       });
-      
-      return { 
-        success: true,
-        message: "Email delivery recorded. Note: Actual email sending requires external service integration."
+
+      // Send the email
+      const result = await sendDocumentEmail({
+        to: input.recipientEmail,
+        toName: input.recipientName,
+        cc: input.ccEmails,
+        bcc: input.bccEmails,
+        subject: input.subject,
+        message: input.message,
+        documentUrl: document.s3Url || "",
+        documentName: `${document.type} - ${document.createdAt.toLocaleDateString()}`,
+        trackingId,
+      });
+
+      // Update delivery status
+      if (result.success) {
+        await db
+          .update(emailDeliveries)
+          .set({
+            status: "sent",
+            sentAt: new Date(),
+          })
+          .where(eq(emailDeliveries.trackingId, trackingId));
+      } else {
+        await db
+          .update(emailDeliveries)
+          .set({
+            status: "failed",
+            errorMessage: result.error,
+          })
+          .where(eq(emailDeliveries.trackingId, trackingId));
+      }
+
+      return {
+        success: result.success,
+        trackingId,
+        error: result.error,
       };
     }),
 
-  // Get email delivery history for a document
+  /**
+   * Get email delivery history for a document
+   */
   getByDocument: protectedProcedure
     .input(z.object({ documentId: z.number() }))
     .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+
       // Verify document ownership
       const document = await getDocumentById(input.documentId, ctx.user.id);
       if (!document) {
         throw new TRPCError({ code: "NOT_FOUND", message: "Document not found" });
       }
-      
-      return await getEmailDeliveriesByDocumentId(input.documentId);
+
+      return await db
+        .select()
+        .from(emailDeliveries)
+        .where(eq(emailDeliveries.documentId, input.documentId))
+        .orderBy(desc(emailDeliveries.createdAt));
     }),
+
+  /**
+   * Get all email deliveries for current user
+   */
+  getHistory: protectedProcedure
+    .input(
+      z.object({
+        limit: z.number().min(1).max(100).default(50),
+        offset: z.number().min(0).default(0),
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+
+      return await db
+        .select()
+        .from(emailDeliveries)
+        .where(eq(emailDeliveries.userId, ctx.user.id))
+        .orderBy(desc(emailDeliveries.createdAt))
+        .limit(input.limit)
+        .offset(input.offset);
+    }),
+
+  /**
+   * Get delivery statistics
+   */
+  getStats: protectedProcedure.query(async ({ ctx }) => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+
+    const deliveries = await db
+      .select()
+      .from(emailDeliveries)
+      .where(eq(emailDeliveries.userId, ctx.user.id));
+
+    const stats = {
+      total: deliveries.length,
+      sent: deliveries.filter((d: any) => d.status === "sent" || d.status === "delivered" || d.status === "opened").length,
+      opened: deliveries.filter((d: any) => d.status === "opened").length,
+      failed: deliveries.filter((d: any) => d.status === "failed").length,
+      openRate: 0,
+      clickRate: 0,
+    };
+
+    if (stats.sent > 0) {
+      stats.openRate = Math.round((stats.opened / stats.sent) * 100);
+    }
+
+    const clicked = deliveries.filter((d: any) => (d.clickCount || 0) > 0).length;
+    if (stats.opened > 0) {
+      stats.clickRate = Math.round((clicked / stats.opened) * 100);
+    }
+
+    return stats;
+  }),
 });
 
 // ==================== E-SIGNATURE ROUTER ====================

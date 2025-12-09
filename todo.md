@@ -230,3 +230,19 @@
 - [x] Track template usage with analytics
 - [x] Test templates CRUD operations
 - [x] Verify Pro-only access control
+
+## Email Delivery System
+- [x] Add emailDeliveries table to database schema
+- [x] Create email service integration (using built-in notification API)
+- [x] Implement email sending tRPC procedures
+- [x] Add email composition UI component
+- [x] Create "Send via Email" button on document pages
+- [x] Implement delivery status tracking
+- [x] Add read receipt tracking with pixel/link tracking
+- [x] Create email delivery history page
+- [x] Add email templates for different document types
+- [x] Implement email preview before sending
+- [x] Add CC/BCC functionality
+- [x] Track email opens and link clicks
+- [ ] Test email delivery with real addresses
+- [ ] Verify delivery status updates work correctly

@@ -328,6 +328,29 @@ export default function Dashboard() {
                   </CardContent>
                 </Card>
               </Link>
+
+              {/* My Documents Card */}
+              <Link href="/my-documents">
+                <Card className="border-2 hover:border-amber-600 transition-all cursor-pointer hover:shadow-lg bg-gradient-to-br from-blue-50 to-blue-100">
+                  <CardHeader>
+                    <div className="h-12 w-12 rounded-lg bg-blue-200 flex items-center justify-center mb-4">
+                      <FileText className="h-6 w-6 text-blue-900" />
+                    </div>
+                    <CardTitle className="flex items-center gap-2">
+                      My Documents
+                    </CardTitle>
+                    <CardDescription>
+                      View, download, and share all your generated documents
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Button variant="ghost" className="w-full justify-between bg-white/50 hover:bg-white">
+                      View All Documents
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
             </div>
           </TabsContent>
 
