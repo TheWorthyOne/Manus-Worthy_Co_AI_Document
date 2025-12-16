@@ -274,3 +274,11 @@
 - [x] Add success/error toast notifications
 - [x] Track newsletter signups with analytics
 - [x] Test subscription flow end-to-end
+
+## New Blog Posts & Stripe Verification
+- [x] Write blog post: "Invoice Best Practices for Freelancers"
+- [x] Write blog post: "5 Red Flags in Client Contracts to Watch For"
+- [x] Add both blog posts to database
+- [x] Verify Stripe integration is correctly configured
+- [x] Test payment flow for Pro subscription
+- [x] Verify webhook handling is working
