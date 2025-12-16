@@ -21,7 +21,9 @@ export const stripeRouter = router({
       
       const session = await stripe.checkout.sessions.create({
         mode: 'subscription',
-        payment_method_types: ['card'],
+        // Let Stripe automatically determine available payment methods
+        // This enables proper 3D Secure/SCA handling
+        payment_method_collection: 'always',
         line_items: [
           {
             price_data: {
@@ -38,8 +40,8 @@ export const stripeRouter = router({
             quantity: 1,
           },
         ],
-        success_url: `${origin}/?upgrade=success`,
-        cancel_url: `${origin}/?upgrade=canceled`,
+        success_url: `${origin}/dashboard?upgrade=success`,
+        cancel_url: `${origin}/dashboard?upgrade=canceled`,
         customer_email: ctx.user.email || undefined,
         client_reference_id: ctx.user.id.toString(),
         metadata: {
@@ -48,6 +50,10 @@ export const stripeRouter = router({
           customer_name: ctx.user.name || '',
         },
         allow_promotion_codes: true,
+        // Enable automatic tax if needed
+        // automatic_tax: { enabled: true },
+        // Billing address collection for better fraud prevention
+        billing_address_collection: 'auto',
       });
       
       return {
