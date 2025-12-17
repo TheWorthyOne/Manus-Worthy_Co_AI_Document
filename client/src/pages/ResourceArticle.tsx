@@ -308,7 +308,7 @@ Email is one of the highest-ROI marketing channels. For every $1 spent on email 
 
 ### Create a Lead Magnet
 
-A lead magnet is a free resource people get in exchange for their email address. For FreelanceFlow AI, effective lead magnets include:
+A lead magnet is a free resource people get in exchange for their email address. For Worthy & Co., effective lead magnets include:
 
 - Free proposal template + writing guide
 - Contract review checklist
@@ -327,7 +327,7 @@ The key is making it immediately valuable and relevant to your product.
 
 ## Email Drip Campaigns
 
-A drip campaign is a series of automated emails sent to new subscribers over time. Here's an effective sequence for FreelanceFlow AI:
+A drip campaign is a series of automated emails sent to new subscribers over time. Here's an effective sequence for Worthy & Co.:
 
 **Day 1: Welcome + Deliver Lead Magnet**
 - Thank them for subscribing
@@ -687,7 +687,7 @@ export default function ResourceArticle() {
           </p>
           <Link href="/dashboard">
             <Button size="lg" className="bg-white text-amber-900 hover:bg-amber-50">
-              Try FreelanceFlow AI Free
+              Try Worthy & Co. Free
             </Button>
           </Link>
         </div>

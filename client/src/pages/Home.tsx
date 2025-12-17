@@ -390,6 +390,119 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Testimonials Section */}
+      <section className="bg-gradient-to-br from-amber-50 to-stone-100 py-20">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16">
+              <Badge variant="secondary" className="px-4 py-1.5 text-sm font-medium mb-4">
+                Testimonials
+              </Badge>
+              <h2 className="text-4xl font-bold text-slate-900 mb-4">
+                Loved by Freelancers Everywhere
+              </h2>
+              <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+                See what our users have to say about Worthy & Co.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              {/* Testimonial 1 */}
+              <Card className="bg-white hover:shadow-lg transition-shadow">
+                <CardHeader>
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-white font-bold text-lg">
+                      SM
+                    </div>
+                    <div>
+                      <CardTitle className="text-base">Sarah Martinez</CardTitle>
+                      <CardDescription className="text-sm">Marketing Consultant</CardDescription>
+                    </div>
+                  </div>
+                  <div className="flex gap-1 mb-3">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    ))}
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-slate-700 italic">
+                    "This tool saved me hours! I used to spend 2-3 hours writing proposals. Now it takes 5 minutes. Game changer for my consulting business."
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Testimonial 2 */}
+              <Card className="bg-white hover:shadow-lg transition-shadow">
+                <CardHeader>
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-lg">
+                      JC
+                    </div>
+                    <div>
+                      <CardTitle className="text-base">James Chen</CardTitle>
+                      <CardDescription className="text-sm">Web Developer</CardDescription>
+                    </div>
+                  </div>
+                  <div className="flex gap-1 mb-3">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    ))}
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-slate-700 italic">
+                    "The contracts are legally sound and professional. I feel confident sending them to clients. Worth every penny of the Pro plan."
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Testimonial 3 */}
+              <Card className="bg-white hover:shadow-lg transition-shadow">
+                <CardHeader>
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
+                      EP
+                    </div>
+                    <div>
+                      <CardTitle className="text-base">Emily Parker</CardTitle>
+                      <CardDescription className="text-sm">Graphic Designer</CardDescription>
+                    </div>
+                  </div>
+                  <div className="flex gap-1 mb-3">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    ))}
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-slate-700 italic">
+                    "As someone who hates paperwork, this is a lifesaver. Professional invoices in seconds. My clients are always impressed."
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* CTA */}
+            <div className="text-center mt-12">
+              {isAuthenticated ? (
+                <Link href="/dashboard">
+                  <Button size="lg" className="bg-amber-800 hover:bg-amber-900">
+                    Start Creating Documents <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </Link>
+              ) : (
+                <a href={getLoginUrl()}>
+                  <Button size="lg" className="bg-amber-800 hover:bg-amber-900" onClick={() => trackCTA('Testimonials', 'Get Started')}>
+                    Try It Free <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Pricing Section */}
       <section id="pricing" className="container mx-auto px-4 py-20">
         <div className="max-w-6xl mx-auto">

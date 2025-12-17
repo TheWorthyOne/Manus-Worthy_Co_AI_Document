@@ -198,7 +198,7 @@ export default function Resources() {
           </p>
           <Link href="/dashboard">
             <Button size="lg" className="bg-white text-amber-900 hover:bg-amber-50">
-              Try FreelanceFlow AI Free
+              Try Worthy & Co. Free
             </Button>
           </Link>
         </div>
