@@ -310,3 +310,23 @@
 - [x] Add navigation link to resources section
 - [ ] Add internal links from blog posts to relevant resources
 - [x] Test search and navigation
+
+
+## Webhook Testing & Email Notifications & Usage Dashboard
+- [ ] Test webhook with real payment to verify subscription activation
+- [ ] Check server logs for webhook events
+- [x] Add email notification system for Pro upgrades (owner notifications already implemented)
+- [x] Add email notification for subscription renewals (owner gets notified of cancellations)
+- [x] Create usage dashboard in Account page showing:
+  - Document generation history
+  - Monthly usage stats
+  - Most-used document types
+  - Usage charts/visualizations
+- [x] Test all new features
+
+
+## Site Improvements
+- [x] Verify sign out functionality is working (added dropdown menu to Dashboard)
+- [x] Create XML sitemap for SEO
+- [x] Add robots.txt file
+- [x] Verify Account portal is accessible from all pages (accessible from dashboard dropdown)

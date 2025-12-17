@@ -1,0 +1,15 @@
+# Allow all search engines
+User-agent: *
+Allow: /
+
+# Disallow private pages
+Disallow: /dashboard
+Disallow: /account
+Disallow: /generate/
+Disallow: /clients
+Disallow: /bulk-generation
+Disallow: /templates
+Disallow: /my-documents
+
+# Sitemap location
+Sitemap: https://freelanceai-afrdaotc.manus.space/sitemap.xml

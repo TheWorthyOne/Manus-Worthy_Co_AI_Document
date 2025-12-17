@@ -4,14 +4,21 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { FileText, FileCheck, Receipt, PenTool, Crown, ArrowRight, Users, Lock } from "lucide-react";
+import { FileText, FileCheck, Receipt, PenTool, Crown, ArrowRight, Users, Lock, Settings, LogOut, ChevronDown } from "lucide-react";
 import { getLoginUrl } from "@/const";
 import { Link, Redirect } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export default function Dashboard() {
-  const { user, isAuthenticated, loading } = useAuth();
+  const { user, isAuthenticated, loading, logout } = useAuth();
   const { data: subscription, isLoading: subLoading } = trpc.subscription.getStatus.useQuery();
   const createCheckout = trpc.stripe.createCheckoutSession.useMutation();
 
@@ -61,7 +68,30 @@ export default function Dashboard() {
                 Clients
               </Button>
             </Link>
-            <span className="text-sm text-slate-600">Welcome, {user?.name || user?.email}</span>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="text-slate-600 hover:bg-amber-50">
+                  Welcome, {user?.name || user?.email}
+                  <ChevronDown className="ml-2 h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <Link href="/account">
+                  <DropdownMenuItem className="cursor-pointer">
+                    <Settings className="mr-2 h-4 w-4" />
+                    <span>Account Settings</span>
+                  </DropdownMenuItem>
+                </Link>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  onClick={logout}
+                  className="cursor-pointer text-destructive focus:text-destructive"
+                >
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>Sign Out</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       </header>
