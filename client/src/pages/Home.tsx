@@ -30,6 +30,9 @@ export default function Home() {
             <Link href="/blog">
               <Button variant="ghost">Blog</Button>
             </Link>
+            <Link href="/resources">
+              <Button variant="ghost">Resources</Button>
+            </Link>
             {isAuthenticated ? (
               <Link href="/dashboard">
                 <Button>Go to Dashboard</Button>

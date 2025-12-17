@@ -300,3 +300,13 @@
 - [x] Improve webhook logging for debugging
 - [ ] Test complete payment-to-activation flow
 - [x] Push to GitHub repository (will be included in checkpoint)
+
+
+## Marketing Resources Hub
+- [x] Create Marketing Resources landing page (/resources)
+- [x] Break marketing guide into individual resource pages
+- [x] Add search functionality for resources
+- [x] Create resource categories (SEO, Content Marketing, Social Media, Email, etc.)
+- [x] Add navigation link to resources section
+- [ ] Add internal links from blog posts to relevant resources
+- [x] Test search and navigation
