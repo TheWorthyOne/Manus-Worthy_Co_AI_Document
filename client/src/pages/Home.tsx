@@ -1040,12 +1040,15 @@ export default function Home() {
         <div className="container mx-auto px-4 py-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-2">
-            <PenTool className="h-5 w-5 text-amber-800" />
-            <span className="font-brand font-semibold text-amber-900">Worthy & Co.</span>
+              <PenTool className="h-5 w-5 text-amber-800" />
+              <span className="font-brand font-semibold text-amber-900">Worthy & Co.</span>
             </div>
-            <p className="text-sm text-slate-600">
-              © 2025 Worthy & Co. All rights reserved.
-            </p>
+            <div className="flex items-center gap-6 text-sm text-slate-600">
+              <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" className="hover:text-amber-800 transition-colors">
+                Sitemap
+              </a>
+              <span>© 2025 Worthy & Co. All rights reserved.</span>
+            </div>
           </div>
         </div>
       </footer>

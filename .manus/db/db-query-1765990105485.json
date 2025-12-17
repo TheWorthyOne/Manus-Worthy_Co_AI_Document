@@ -1,0 +1,52 @@
+{
+  "query": "SELECT title, slug, category, readTimeMinutes FROM blogPosts ORDER BY publishedAt DESC LIMIT 7",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user GNTng9tzeGKNPYE.root --database aFrdaoTCpFAS78GtLFLvAr --execute SELECT title, slug, category, readTimeMinutes FROM blogPosts ORDER BY publishedAt DESC LIMIT 7",
+  "rows": [
+    {
+      "title": "How to Write Freelance Proposals That Actually Win Clients (2025 Guide)",
+      "slug": "write-winning-freelance-proposals-2025",
+      "category": "Business",
+      "readTimeMinutes": "5"
+    },
+    {
+      "title": "The Ultimate Guide to Freelance Contracts: Templates, Tips, and Legal Protection",
+      "slug": "ultimate-guide-freelance-contracts",
+      "category": "Legal",
+      "readTimeMinutes": "5"
+    },
+    {
+      "title": "Freelance Invoicing 101: How to Get Paid Faster and Avoid Late Payments",
+      "slug": "freelance-invoicing-get-paid-faster",
+      "category": "Business",
+      "readTimeMinutes": "5"
+    },
+    {
+      "title": "5 Red Flags in Client Contracts Every Freelancer Must Watch For",
+      "slug": "5-red-flags-client-contracts-freelancers",
+      "category": "Legal",
+      "readTimeMinutes": "16"
+    },
+    {
+      "title": "Invoice Best Practices for Freelancers: Get Paid Faster in 2025",
+      "slug": "invoice-best-practices-freelancers-2025",
+      "category": "Business",
+      "readTimeMinutes": "14"
+    },
+    {
+      "title": "How to Write Contracts That Protect Your Freelance Business",
+      "slug": "how-to-write-contracts-protect-freelance-business",
+      "category": "Business",
+      "readTimeMinutes": "18"
+    },
+    {
+      "title": "10 Proposal Writing Tips That Win More Clients in 2025",
+      "slug": "10-proposal-writing-tips-win-clients-2025",
+      "category": "Tips",
+      "readTimeMinutes": "12"
+    }
+  ],
+  "messages": [],
+  "stdout": "title\tslug\tcategory\treadTimeMinutes\nHow to Write Freelance Proposals That Actually Win Clients (2025 Guide)\twrite-winning-freelance-proposals-2025\tBusiness\t5\nThe Ultimate Guide to Freelance Contracts: Templates, Tips, and Legal Protection\tultimate-guide-freelance-contracts\tLegal\t5\nFreelance Invoicing 101: How to Get Paid Faster and Avoid Late Payments\tfreelance-invoicing-get-paid-faster\tBusiness\t5\n5 Red Flags in Client Contracts Every Freelancer Must Watch For\t5-red-flags-client-contracts-freelancers\tLegal\t16\nInvoice Best Practices for Freelancers: Get Paid Faster in 2025\tinvoice-best-practices-freelancers-2025\tBusiness\t14\nHow to Write Contracts That Protect Your Freelance Business\thow-to-write-contracts-protect-freelance-business\tBusiness\t18\n10 Proposal Writing Tips That Win More Clients in 2025\t10-proposal-writing-tips-win-clients-2025\tTips\t12\n",
+  "stderr": "",
+  "execution_time_ms": 96
+}
