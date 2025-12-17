@@ -4,6 +4,7 @@ import { getSubscriptionByStripeId, updateSubscription, createSubscription } fro
 import { notifyProUpgrade, notifyPaymentFailure, notifySubscriptionCanceled } from './notifications';
 
 export async function handleStripeWebhook(req: Request, res: Response) {
+  console.log('[Webhook] Received webhook request');
   const sig = req.headers['stripe-signature'];
 
   if (!sig) {
@@ -14,11 +15,13 @@ export async function handleStripeWebhook(req: Request, res: Response) {
   let event: any;
 
   try {
+    console.log('[Webhook] Constructing event with signature');
     event = stripe.webhooks.constructEvent(
       req.body,
       sig,
       process.env.STRIPE_WEBHOOK_SECRET!
     );
+    console.log('[Webhook] Event constructed successfully:', event.type);
   } catch (err: any) {
     console.error('[Webhook] Signature verification failed:', err.message);
     return res.status(400).send(`Webhook Error: ${err.message}`);
@@ -39,10 +42,13 @@ export async function handleStripeWebhook(req: Request, res: Response) {
       case 'checkout.session.completed': {
         const session = event.data.object;
         console.log('[Webhook] Checkout session completed:', session.id);
+        console.log('[Webhook] Session metadata:', session.metadata);
         
         // Extract user information from metadata
         const userId = parseInt(session.metadata?.user_id || '0');
         const customerEmail = session.metadata?.customer_email || session.customer_email;
+        
+        console.log('[Webhook] Extracted userId:', userId, 'email:', customerEmail);
         
         if (!userId) {
           console.error('[Webhook] No user_id in session metadata');
@@ -55,6 +61,7 @@ export async function handleStripeWebhook(req: Request, res: Response) {
           const subscriptionData = await stripe.subscriptions.retrieve(subscriptionId);
           
           const existing = await getSubscriptionByStripeId(subscriptionId);
+          console.log('[Webhook] Existing subscription:', existing ? 'found' : 'not found');
           
           if (existing) {
             await updateSubscription(userId, {
@@ -65,7 +72,9 @@ export async function handleStripeWebhook(req: Request, res: Response) {
               currentPeriodStart: new Date(((subscriptionData as any).current_period_start || 0) * 1000),
               currentPeriodEnd: new Date(((subscriptionData as any).current_period_end || 0) * 1000),
             });
+            console.log('[Webhook] Updated existing subscription to Pro');
           } else {
+            console.log('[Webhook] Creating new Pro subscription');
             await createSubscription({
               userId,
               tier: 'pro',
@@ -76,10 +85,13 @@ export async function handleStripeWebhook(req: Request, res: Response) {
               currentPeriodEnd: new Date(((subscriptionData as any).current_period_end || 0) * 1000),
               cancelAtPeriodEnd: false,
             });
+            console.log('[Webhook] Created new Pro subscription');
           }
           
           // Notify owner of upgrade
+          console.log('[Webhook] Sending upgrade notification');
           await notifyProUpgrade(customerEmail, userId, 2900);
+          console.log('[Webhook] Upgrade notification sent');
         }
         
         break;
