@@ -344,3 +344,10 @@
 - [x] Validate sitemap format
 - [x] Add sitemap link to website footer
 - [x] Test sitemap in Google Search Console (sitemap updated with correct domain and accessible at /sitemap.xml)
+
+
+## HTML Sitemap & Upgrade Button Fix
+- [x] Create HTML sitemap page at /sitemap for visitors
+- [x] Add all main pages and blog posts to HTML sitemap
+- [x] Fix "Upgrade to Pro" button to go to Stripe checkout
+- [x] Test both changes

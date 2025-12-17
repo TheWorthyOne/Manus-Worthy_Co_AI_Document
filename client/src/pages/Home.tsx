@@ -7,9 +7,24 @@ import { FileText, FileCheck, Receipt, PenTool, Check, ArrowRight, Users, Star, 
 import { getLoginUrl } from "@/const";
 import { trackCTA, trackPricingView } from "@/lib/analytics";
 import { Link } from "wouter";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
+  const createCheckout = trpc.stripe.createCheckoutSession.useMutation();
+
+  const handleUpgrade = async () => {
+    try {
+      const result = await createCheckout.mutateAsync({ productKey: "PRO_MONTHLY" });
+      if (result.url) {
+        window.location.href = result.url;
+      }
+      toast.success("Redirecting to checkout...");
+    } catch (error: any) {
+      toast.error(error.message || "Failed to create checkout session");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50/30 via-stone-50 to-neutral-100">
@@ -596,9 +611,13 @@ export default function Home() {
               </CardContent>
               <CardFooter>
                 {isAuthenticated ? (
-                  <Link href="/dashboard" className="w-full">
-                    <Button className="w-full bg-amber-800 hover:bg-amber-900">Upgrade to Pro</Button>
-                  </Link>
+                  <Button 
+                    className="w-full bg-amber-800 hover:bg-amber-900" 
+                    onClick={handleUpgrade}
+                    disabled={createCheckout.isPending}
+                  >
+                    {createCheckout.isPending ? "Loading..." : "Upgrade to Pro"}
+                  </Button>
                 ) : (
                   <a href={getLoginUrl()} className="w-full">
                     <Button className="w-full bg-amber-800 hover:bg-amber-900">Start Pro Trial</Button>

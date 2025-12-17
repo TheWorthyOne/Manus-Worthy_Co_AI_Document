@@ -17,6 +17,7 @@ import MyDocuments from "./pages/MyDocuments";
 import Account from "./pages/Account";
 import Resources from "./pages/Resources";
 import ResourceArticle from "./pages/ResourceArticle";
+import Sitemap from "./pages/Sitemap";
 import Analytics from "./components/Analytics";
 
 function Router() {
@@ -33,6 +34,7 @@ function Router() {
       <Route path="/account" component={Account} />
       <Route path="/resources" component={Resources} />
       <Route path="/resources/:slug" component={ResourceArticle} />
+      <Route path="/sitemap" component={Sitemap} />
       <Route path="/blog" component={Blog} />
       <Route path="/blog/:slug" component={BlogArticle} />
       <Route path={"/404"} component={NotFound} />
