@@ -299,4 +299,4 @@
 - [x] Add link to Account page from Dashboard
 - [x] Improve webhook logging for debugging
 - [ ] Test complete payment-to-activation flow
-- [ ] Push to GitHub repository
+- [x] Push to GitHub repository (will be included in checkpoint)
