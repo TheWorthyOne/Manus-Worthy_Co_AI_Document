@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/react";
 import { initGA, trackPageView } from "@/lib/analytics";
 
 export default function Analytics() {
@@ -15,5 +16,5 @@ export default function Analytics() {
     trackPageView(location);
   }, [location]);
 
-  return null; // This component doesn't render anything
+  return <VercelAnalytics />; // Vercel Web Analytics component
 }
